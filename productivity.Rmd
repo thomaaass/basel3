@@ -1,0 +1,323 @@
+---
+title: "Productivity"
+pagetitle: "Productivity"
+output:
+  html_document:
+    theme: null
+    highlight: null
+    mathjax: null
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+```{css, echo=FALSE}
+body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.35;
+       color: #444; background: #fff; margin: 0; padding: 16px 24px 40px 244px; max-width: 860px; }
+#TOC { position: fixed; top: 0; left: 0; bottom: 0; width: 190px; padding: 14px 12px;
+       background: #f7f7f7; border-right: 1px solid #ddd; font-size: 11px; overflow-y: auto; }
+#TOC::before { content: "Contents"; font-weight: bold; color: #222; }
+#TOC ul { list-style: none; margin: 6px 0 0 0; padding: 0; }
+#TOC li { margin: 6px 0; }
+#TOC a { color: #336699; text-decoration: none; font-weight: bold; }
+h1.title { font-size: 17px; color: #222; margin: 8px 0 10px 0; }
+h1 { font-size: 16px; color: #222; margin: 26px 0 8px 0; }
+h2 { font-size: 14px; color: #222; margin: 20px 0 8px 0; }
+#TOC ul ul { margin: 4px 0 0 10px; }
+#TOC ul ul a { font-weight: normal; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; }
+th { background: #eee; color: #222; }
+table.growth { table-layout: fixed; width: 660px; max-width: 100%; }
+table.growth th, table.growth td { width: 16.66%; text-align: right; white-space: nowrap; }
+table.growth th:nth-child(-n+2), table.growth td.l { text-align: left; }
+table.growth tr.top td { font-weight: bold; color: #222; }
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5.8, dpi = 200)
+options(knitr.kable.NA = "")
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+base_year  <- 2007
+start_year <- 1990
+
+eu     <- c(DEU = "Germany", FRA = "France", ITA = "Italy", ESP = "Spain",
+            NLD = "Netherlands", SWE = "Sweden", BEL = "Belgium", AUT = "Austria",
+            DNK = "Denmark", FIN = "Finland", PRT = "Portugal")
+others <- c(GBR = "United Kingdom", CHE = "Switzerland", AUS = "Australia")
+countries <- c(USA = "United States", eu, others)
+big4   <- c("DEU", "FRA", "ITA", "ESP")
+agg_names <- c(EUALL = "EU-all", EU4 = "EU-4")
+```
+
+```{r data}
+# OECD Productivity Database: GDP per hour worked (constant prices, USD PPP) and total hours.
+cache <- "data/oecd_gdp_per_hour.csv"
+url <- paste0(
+  "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/",
+  paste(names(countries), collapse = "+"),
+  ".A.GDPHRS+HRSTO._T.USD_PPP_H+H.LR+_Z.N._Z.PPP+_Z?startPeriod=", start_year,
+  "&format=csvfile"
+)
+
+raw <- tryCatch(read.csv(url), error = function(e) NULL)
+if (!is.null(raw) && nrow(raw) > 0) {
+  dir.create("data", showWarnings = FALSE)
+  write.csv(raw, cache, row.names = FALSE)
+} else if (file.exists(cache)) {
+  raw <- read.csv(cache)   # OECD unreachable: use the last download
+} else {
+  stop("Could not download OECD data and no cached copy exists.")
+}
+
+lv <- raw |>
+  select(code = REF_AREA, year = TIME_PERIOD, MEASURE, OBS_VALUE) |>
+  pivot_wider(names_from = MEASURE, values_from = OBS_VALUE) |>
+  filter(code %in% names(countries), !is.na(GDPHRS)) |>
+  transmute(code, year, level = GDPHRS, hours = HRSTO, gdp = GDPHRS * HRSTO)
+
+# EU aggregates: total GDP / total hours of the members, from the first year
+# all members have data. EU-all = every EU member shown; EU-4 = the four largest.
+aggregate_eu <- function(members, code) {
+  d <- lv |> filter(code %in% members)
+  from <- d |> group_by(code) |> summarise(y = min(year)) |> pull(y) |> max()
+  d |> filter(year >= from) |> group_by(year) |>
+    summarise(level = sum(gdp) / sum(hours), gdp = sum(gdp)) |>
+    mutate(code = .env$code)
+}
+eu_avg  <- bind_rows(aggregate_eu(names(eu), "EUALL"), aggregate_eu(big4, "EU4"))
+eu_from <- min(eu_avg$year)
+
+# Order: US, EU average, EU members by size of economy, then the rest.
+last_year <- max(lv$year)
+eu_by_size <- lv |> filter(code %in% names(eu), year == last_year) |>
+  arrange(desc(gdp)) |> pull(code)
+ord   <- c("GBR", "USA", "EUALL", "EU4", eu_by_size, "CHE", "AUS")
+names_all <- c(countries, agg_names)
+
+prod <- bind_rows(lv, eu_avg) |>
+  group_by(code) |>
+  mutate(index = 100 * level / level[year == base_year]) |>
+  ungroup() |>
+  mutate(country = factor(names_all[code], levels = names_all[ord])) |>
+  arrange(country, year)
+
+# Plot styling (after the VAT companion charts): cream panel, horizontal gridlines,
+# lines labelled at the right-hand end. EU aggregates thick black; the smaller EU
+# members thin grey and unlabelled.
+bg <- "#FAF5EC"; ink <- "#1A1A1A"; grey <- "#6E6E6E"; grid <- "#E2DED2"
+theme_vat <- function() {
+  theme_minimal(base_size = 12) +
+    theme(
+      plot.background  = element_rect(fill = bg, colour = NA),
+      panel.background = element_rect(fill = bg, colour = NA),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(colour = grid, linewidth = 0.35),
+      plot.title.position = "plot",
+      plot.title    = element_text(face = "bold", colour = ink, size = 15),
+      plot.subtitle = element_text(colour = ink, size = 11, margin = margin(b = 10)),
+      axis.text = element_text(colour = grey, size = 10.5),
+      plot.margin = margin(16, 110, 12, 16)
+    )
+}
+small_eu <- setdiff(names(eu), big4)
+style <- tibble::tribble(
+  ~code,   ~col,      ~lty,    ~lwd,
+  "USA",   "#1F4A3A", "solid", 0.7,
+  "GBR",   "#A3223F", "solid", 0.7,
+  "DEU",   "#C98A1B", "solid", 0.7,
+  "FRA",   "#2F5D8A", "solid", 0.7,
+  "ITA",   "#4F9C8F", "solid", 0.7,
+  "ESP",   "#D2691E", "solid", 0.7,
+  "CHE",   "#7B5EA7", "solid", 0.7,
+  "AUS",   "#B5739D", "solid", 0.7,
+  "EUALL", ink,       "solid", 1.3,
+  "EU4",   ink,       "22",    1.3
+)
+main <- prod |> filter(!code %in% small_eu) |> inner_join(style, by = "code")
+
+# Nudge end-of-line labels apart so they don't overlap.
+spread_labels <- function(y, gap) {
+  o <- order(y); v <- y[o]
+  for (k in 1:500) {
+    moved <- FALSE
+    for (i in seq_len(length(v) - 1)) {
+      d <- v[i + 1] - v[i]
+      if (d < gap - 1e-9) {
+        v[i] <- v[i] - (gap - d) / 2; v[i + 1] <- v[i + 1] + (gap - d) / 2
+        moved <- TRUE
+      }
+    }
+    if (!moved) break
+  }
+  y[o] <- v
+  y
+}
+ends <- main |> filter(year == last_year) |>
+  mutate(y_lab = spread_labels(index, gap = 2.6))
+
+late <- prod |> filter(!code %in% names(agg_names)) |> group_by(country) |> summarise(y = min(year)) |> filter(y > start_year)
+```
+
+```{r ons}
+# ONS output per hour worked, whole economy (series LZVB, dataset PRDY). From the
+# 17 November 2026 release this uses the "component approach" to hours worked.
+ons_cache <- "data/ons_lzvb.csv"
+ons_url <- paste0("https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/",
+                  "labourproductivity/timeseries/lzvb/prdy/data")
+ons_json <- tryCatch(jsonlite::fromJSON(ons_url), error = function(e) NULL)
+if (!is.null(ons_json)) {
+  ons <- data.frame(year = as.integer(ons_json$years$date),
+                    value = suppressWarnings(as.numeric(ons_json$years$value)),
+                    released = substr(ons_json$description$releaseDate, 1, 10))
+  ons <- ons[!is.na(ons$value), ]
+  write.csv(ons, ons_cache, row.names = FALSE)
+} else if (file.exists(ons_cache)) {
+  ons <- read.csv(ons_cache)   # ONS unreachable: use the last download
+} else {
+  stop("Could not download ONS data and no cached copy exists.")
+}
+
+uk <- bind_rows(
+  prod |> filter(code == "GBR") |> transmute(series = "OECD", year, value = level),
+  ons  |> transmute(series = "ONS revised", year, value)
+) |>
+  filter(year >= min(ons$year), year <= min(last_year, max(ons$year))) |>
+  group_by(series) |>
+  mutate(index = 100 * value / value[year == base_year],
+         change = 100 * (index / lag(index) - 1),
+         cumul  = ifelse(year > base_year, index - 100, NA)) |>
+  ungroup()
+
+cagr <- function(s, a, b) {
+  v <- uk$index[uk$series == s]; names(v) <- uk$year[uk$series == s]
+  100 * ((v[as.character(b)] / v[as.character(a)])^(1 / (b - a)) - 1)
+}
+uk_last <- max(uk$year)
+```
+
+Generated `r format(Sys.time(), "%Y-%m-%d %H:%M")` · OECD Productivity Database ·
+`r min(prod$year)`–`r last_year`
+
+GDP per hour worked, constant prices, indexed to `r base_year` = 100.
+
+# Output per hour
+
+## Index, `r base_year` = 100
+
+```{r plot}
+ggplot(mapping = aes(year, index, group = code)) +
+  geom_hline(yintercept = 100, colour = ink, linewidth = 0.4) +
+  geom_line(data = filter(prod, code %in% small_eu), colour = "#CFC9BA", linewidth = 0.4) +
+  geom_line(data = main, aes(colour = col, linetype = lty, linewidth = lwd)) +
+  geom_segment(data = ends, aes(x = year + 0.3, xend = year + 0.9, y = index, yend = y_lab,
+                                colour = col), linewidth = 0.3) +
+  geom_text(data = ends, aes(x = year + 1.1, y = y_lab, label = country,
+                             fontface = ifelse(code %in% names(agg_names), "bold", "plain")),
+            hjust = 0, size = 3.4, colour = ink) +
+  scale_colour_identity() + scale_linetype_identity() + scale_linewidth_identity() +
+  scale_x_continuous(breaks = seq(start_year, last_year, 5), expand = c(0, 0)) +
+  coord_cartesian(xlim = c(start_year, last_year), clip = "off") +
+  labs(title = paste0("Productivity growth slowed almost everywhere after ", base_year),
+       subtitle = paste0("GDP per hour worked, ", base_year,
+                         " = 100. Grey lines are the other EU members"),
+       x = NULL, y = NULL) +
+  theme_vat()
+```
+
+## Growth before and after `r base_year`
+
+Mean annual growth in output per hour (log change, %), up to `r base_year` and from
+`r base_year + 1`. The p-value is from a Welch t-test of the difference in means.
+UK (ONS) is the revised ONS series, which starts in `r min(ons$year)`; see section 2.
+
+```{r growth}
+# Mean annual log growth before and after the base year, with a Welch t-test.
+growth_stats <- function(d) {
+  d |>
+    group_by(country) |>
+    mutate(g = 100 * (log(index) - log(lag(index)))) |>
+    filter(!is.na(g)) |>
+    summarise(
+      from = min(year) - 1,
+      pre  = mean(g[year <= base_year]),
+      post = mean(g[year > base_year]),
+      p    = t.test(g[year > base_year], g[year <= base_year])$p.value
+    ) |>
+    ungroup() |>
+    mutate(country = as.character(country))
+}
+
+# HTML table; Pre and Post shaded on one common scale (darker blue = faster growth).
+growth_table <- function(g, bold) {
+  rng <- range(g$pre, g$post)
+  shade <- function(v) sprintf(' style="background: rgba(51,102,153,%.2f)"',
+                               0.65 * (v - rng[1]) / diff(rng))
+  cell <- function(x, attr = "") paste0("<td", attr, ">", x, "</td>")
+  rows <- paste0(
+    "<tr", ifelse(g$country %in% bold, ' class="top"', ""), ">",
+    cell(g$country, ' class="l"'),
+    cell(paste0(g$from, "\u2013", base_year), ' class="l"'),
+    cell(sprintf("%.2f", g$pre),  shade(g$pre)),
+    cell(sprintf("%.2f", g$post), shade(g$post)),
+    cell(sprintf("%+.2f", g$post - g$pre)),
+    cell(ifelse(g$p < 0.001, "<0.001", sprintf("%.3f", g$p))),
+    "</tr>", collapse = "\n"
+  )
+  head <- paste0("<th>", c("Country", "Pre period", "Pre",
+                           paste0("Post (", base_year, "\u2013", ")"),
+                           "Change (pp)", "p-value"), "</th>", collapse = "")
+  knitr::asis_output(paste0('<table class="growth"><tr>', head, "</tr>\n", rows, "</table>"))
+}
+
+growth <- growth_stats(prod)
+uk_ons <- uk |> filter(series == "ONS revised") |> mutate(country = "UK (ONS)") |> growth_stats()
+growth$country[growth$country == "United Kingdom"] <- "UK (OECD)"
+growth <- bind_rows(growth[1, ], uk_ons, growth[-1, ])   # ONS row directly under the UK
+growth_table(growth, bold = c("UK (OECD)", "UK (ONS)", "United States", agg_names))
+```
+
+# UK: OECD vs ONS
+
+The ONS changed how it measures hours worked in the `r format(as.Date(ons$released[1]), "%e %B %Y")`
+release (output is unchanged). The OECD series used above still reflects the earlier hours
+estimates. ONS series LZVB starts in `r min(ons$year)`.
+
+Average annual growth, `r min(ons$year)`–`r base_year`: OECD `r sprintf("%.1f", cagr("OECD", min(ons$year), base_year))`%,
+ONS revised `r sprintf("%.1f", cagr("ONS revised", min(ons$year), base_year))`%.
+`r base_year`–`r uk_last`: OECD `r sprintf("%.1f", cagr("OECD", base_year, uk_last))`%,
+ONS revised `r sprintf("%.1f", cagr("ONS revised", base_year, uk_last))`%.
+
+```{r ukplot, fig.height=4.8}
+uk_ends <- uk |> filter(year == uk_last)
+ggplot(uk, aes(year, index, group = series)) +
+  geom_hline(yintercept = 100, colour = ink, linewidth = 0.4) +
+  geom_line(aes(linetype = series), colour = "#A3223F", linewidth = 0.9, show.legend = FALSE) +
+  geom_text(data = uk_ends, aes(x = year + 0.5, label = series),
+            hjust = 0, size = 3.4, colour = ink) +
+  scale_linetype_manual(values = c("OECD" = "solid", "ONS revised" = "22")) +
+  scale_x_continuous(breaks = seq(1995, uk_last, 5), expand = c(0, 0)) +
+  coord_cartesian(xlim = c(min(uk$year), uk_last), clip = "off") +
+  labs(title = "The revised ONS series shows a much smaller UK slowdown",
+       subtitle = paste0("UK output per hour worked, ", base_year, " = 100"),
+       x = NULL, y = NULL) +
+  theme_vat()
+```
+
+# Notes
+
+Source: OECD Productivity Database (`DSD_PDB@DF_PDB`) and ONS series LZVB (output per hour
+worked, whole economy), both downloaded at knit time.
+The OECD series starts after `r start_year` for
+`r paste0(late$country, " (", late$y, ")", collapse = ", ")`.
+EU-all is total GDP divided by total hours worked across the `r length(eu)` EU members shown;
+EU-4 is the same for Germany, France, Italy and Spain. Both exclude the United Kingdom and
+Switzerland and start in `r eu_from`, the first year all members have data. EU members are
+listed in order of `r last_year` GDP.
+Annual growth rates are serially correlated, so the p-values are indicative only.
