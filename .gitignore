@@ -3,3 +3,13 @@
 .Rproj.user
 Rplots.pdf
 .DS_Store
+productivity.knit.md
+# Longer paper: local tooling, downloaded source documents, old versions and screenshots.
+build/lending/.venv/
+build/lending/.tools/
+build/lending/sources/*.pdf
+build/lending/sources/*.txt
+build/lending/archive/
+build/lending/analysis/proofs/
+*.log
+__pycache__/

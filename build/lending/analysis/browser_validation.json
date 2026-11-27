@@ -1,0 +1,14 @@
+[
+  {
+    "viewport": "desktop",
+    "overflow": false,
+    "tables": 2,
+    "table_rows": 6
+  },
+  {
+    "viewport": "mobile",
+    "overflow": false,
+    "tables": 2,
+    "table_rows": 6
+  }
+]

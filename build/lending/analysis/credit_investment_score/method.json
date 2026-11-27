@@ -1,0 +1,23 @@
+{
+  "source": "/Users/thomaskirk/dev/basel3/data/credit_investment_output.csv",
+  "sha256": "69df8c0315c25c3d06ae005d1239aea935ccbd7dcd81c173b1cd8ea00f540a1c",
+  "source_pull_dates": [
+    "2026-11-27"
+  ],
+  "countries": [
+    "France",
+    "Germany",
+    "Italy",
+    "Spain",
+    "United Kingdom",
+    "United States"
+  ],
+  "definition": "Pearson cross-country correlation of output-per-hour growth with firm-credit growth plus investment growth; period averages, not annual observations.",
+  "limits": [
+    "Six selected countries; equal weights; no causal interpretation or pooled repeated-country inference.",
+    "Credit is all-lender NFC debt, CPI-deflated. Investment is OECD total investment volume less housing volume; includes government and approximate chain-volume subtraction.",
+    "Raw sum imposes equal coefficients; differing variances can give one component greater influence. Standardised-score results are a scaling sensitivity.",
+    "Post-period growth and before/after changes answer different questions. All three existing periods are reported.",
+    "These calculations use existing derived data; they do not re-audit the original downloads or estimate a Basel III effect."
+  ]
+}

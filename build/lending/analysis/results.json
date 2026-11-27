@@ -1,0 +1,55 @@
+{
+  "lee": {
+    "bank_before": 910.54,
+    "nonbank_before": 677.34,
+    "bank_after": 723.22,
+    "nonbank_after": 846.9,
+    "total_before": 1587.88,
+    "total_after": 1570.12,
+    "bank_change_pct": -20.57240758231379,
+    "nonbank_change_pct": 25.033218176986427,
+    "total_change_pct": -1.1184724286470105,
+    "replacement_pct": 90.51889814221651,
+    "bank_change_total_units": -11.796861223770053,
+    "replacement_total_units": 10.678388795123052
+  },
+  "corbae": {
+    "baseline_bank_share": 0.534,
+    "bank_change_pct": -8.9,
+    "total_change_pct": -0.27,
+    "bank_change_total_units": -4.7526,
+    "replacement_total_units": 4.4826,
+    "replacement_pct": 94.31889912889787
+  },
+  "bcbs": [
+    {
+      "specification": "National proposal",
+      "coefficient": 0.0028,
+      "standard_error": 0.0136,
+      "banks": 196,
+      "lower95": -0.023856,
+      "upper95": 0.029456,
+      "source": "Main Table 10, p.49"
+    },
+    {
+      "specification": "Global announcement",
+      "coefficient": -0.0677,
+      "standard_error": 0.0192,
+      "banks": 192,
+      "lower95": -0.105332,
+      "upper95": -0.030067999999999998,
+      "source": "Annex Table A19.1, p.36"
+    },
+    {
+      "specification": "National proposal, joint ratios",
+      "coefficient": -0.0184,
+      "standard_error": 0.0092,
+      "banks": 150,
+      "lower95": -0.036432,
+      "upper95": -0.00036800000000000027,
+      "source": "Annex Table A19.2, p.37"
+    }
+  ],
+  "gropp_log_to_percent": -15.633518340361633,
+  "elasticity_break_even": 0.7692307692307692
+}

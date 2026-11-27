@@ -1,0 +1,97 @@
+comparison,measure,omitted,countries,pearson_r
+1995-2007,firm_credit,France,5,-0.5437254351619144
+1995-2007,firm_credit,Germany,5,-0.5426267060823189
+1995-2007,firm_credit,Italy,5,-0.7456067355370775
+1995-2007,firm_credit,Spain,5,0.3179165125230286
+1995-2007,firm_credit,United Kingdom,5,-0.6813213570704799
+1995-2007,firm_credit,United States,5,-0.5474468871543244
+1995-2007,investment,France,5,-0.03259508511485498
+1995-2007,investment,Germany,5,0.015587630874743963
+1995-2007,investment,Italy,5,-0.2901978818126627
+1995-2007,investment,Spain,5,0.6299376763754142
+1995-2007,investment,United Kingdom,5,-0.0633662861626502
+1995-2007,investment,United States,5,-0.46625037511371586
+1995-2007,combined_score,France,5,-0.421275635140108
+1995-2007,combined_score,Germany,5,-0.42834060747334146
+1995-2007,combined_score,Italy,5,-0.6615855712129444
+1995-2007,combined_score,Spain,5,0.5430789789371816
+1995-2007,combined_score,United Kingdom,5,-0.5363126875696657
+1995-2007,combined_score,United States,5,-0.5314563371480092
+1995-2007,standardised_score,France,5,-0.30770108007929575
+1995-2007,standardised_score,Germany,5,-0.31193772696081684
+1995-2007,standardised_score,Italy,5,-0.5689389551486044
+1995-2007,standardised_score,Spain,5,0.6099046166430147
+1995-2007,standardised_score,United Kingdom,5,-0.4014652546719392
+1995-2007,standardised_score,United States,5,-0.5161100728860364
+2007-2013,firm_credit,France,5,-0.3402145984747415
+2007-2013,firm_credit,Germany,5,-0.3137836357335718
+2007-2013,firm_credit,Italy,5,-0.40743064068973134
+2007-2013,firm_credit,Spain,5,0.3802533999014408
+2007-2013,firm_credit,United Kingdom,5,-0.5870941667298518
+2007-2013,firm_credit,United States,5,-0.47587725432026673
+2007-2013,investment,France,5,-0.16224748327780325
+2007-2013,investment,Germany,5,-0.15590027857266922
+2007-2013,investment,Italy,5,-0.5700205294075571
+2007-2013,investment,Spain,5,0.555246588534805
+2007-2013,investment,United Kingdom,5,-0.03865572616104582
+2007-2013,investment,United States,5,-0.5379281979608963
+2007-2013,combined_score,France,5,-0.23735228634309363
+2007-2013,combined_score,Germany,5,-0.23577495691090866
+2007-2013,combined_score,Italy,5,-0.5424323068864748
+2007-2013,combined_score,Spain,5,0.6144032769485602
+2007-2013,combined_score,United Kingdom,5,-0.25230138664784224
+2007-2013,combined_score,United States,5,-0.5642573978360225
+2007-2013,standardised_score,France,5,-0.26576664913912273
+2007-2013,standardised_score,Germany,5,-0.2617808249135114
+2007-2013,standardised_score,Italy,5,-0.5196288687136082
+2007-2013,standardised_score,Spain,5,0.6032575334768489
+2007-2013,standardised_score,United Kingdom,5,-0.33108551222970506
+2007-2013,standardised_score,United States,5,-0.5577262767324501
+2013-2019,firm_credit,France,5,0.8986030908432986
+2013-2019,firm_credit,Germany,5,0.8328252151248212
+2013-2019,firm_credit,Italy,5,0.8022765620658114
+2013-2019,firm_credit,Spain,5,0.876869026465782
+2013-2019,firm_credit,United Kingdom,5,0.8259663090751342
+2013-2019,firm_credit,United States,5,0.759401158025906
+2013-2019,investment,France,5,0.5139915973466546
+2013-2019,investment,Germany,5,0.46570284055377564
+2013-2019,investment,Italy,5,0.07763311448298924
+2013-2019,investment,Spain,5,0.41180003692360134
+2013-2019,investment,United Kingdom,5,0.3532898498762655
+2013-2019,investment,United States,5,-0.04362909405473316
+2013-2019,combined_score,France,5,0.9114147333153101
+2013-2019,combined_score,Germany,5,0.9093211876826979
+2013-2019,combined_score,Italy,5,0.8527572196271607
+2013-2019,combined_score,Spain,5,0.9227529256996165
+2013-2019,combined_score,United Kingdom,5,0.8815076367601309
+2013-2019,combined_score,United States,5,0.8221821540210363
+2013-2019,standardised_score,France,5,0.8581036230796275
+2013-2019,standardised_score,Germany,5,0.9261716293337459
+2013-2019,standardised_score,Italy,5,0.7133453447388634
+2013-2019,standardised_score,Spain,5,0.8198951281167626
+2013-2019,standardised_score,United Kingdom,5,0.8613372819392626
+2013-2019,standardised_score,United States,5,0.7932980973339805
+Change: 2013-2019 minus 1995-2007,firm_credit,France,5,-0.6661890826351367
+Change: 2013-2019 minus 1995-2007,firm_credit,Germany,5,-0.7128804905204311
+Change: 2013-2019 minus 1995-2007,firm_credit,Italy,5,-0.6285164337764914
+Change: 2013-2019 minus 1995-2007,firm_credit,Spain,5,0.07016610261893119
+Change: 2013-2019 minus 1995-2007,firm_credit,United Kingdom,5,-0.9256062046351298
+Change: 2013-2019 minus 1995-2007,firm_credit,United States,5,-0.5894809616163327
+Change: 2013-2019 minus 1995-2007,investment,France,5,-0.3454479954204679
+Change: 2013-2019 minus 1995-2007,investment,Germany,5,-0.5425806222371141
+Change: 2013-2019 minus 1995-2007,investment,Italy,5,-0.41716860268524225
+Change: 2013-2019 minus 1995-2007,investment,Spain,5,0.4430265020668987
+Change: 2013-2019 minus 1995-2007,investment,United Kingdom,5,-0.25662030137582553
+Change: 2013-2019 minus 1995-2007,investment,United States,5,-0.5443901229776889
+Change: 2013-2019 minus 1995-2007,combined_score,France,5,-0.6536118245637897
+Change: 2013-2019 minus 1995-2007,combined_score,Germany,5,-0.7440361226246728
+Change: 2013-2019 minus 1995-2007,combined_score,Italy,5,-0.6356019503696052
+Change: 2013-2019 minus 1995-2007,combined_score,Spain,5,0.18419724184266711
+Change: 2013-2019 minus 1995-2007,combined_score,United Kingdom,5,-0.8848723236893274
+Change: 2013-2019 minus 1995-2007,combined_score,United States,5,-0.6061810194138841
+Change: 2013-2019 minus 1995-2007,standardised_score,France,5,-0.5599868563136671
+Change: 2013-2019 minus 1995-2007,standardised_score,Germany,5,-0.7711023967924016
+Change: 2013-2019 minus 1995-2007,standardised_score,Italy,5,-0.5982945965233465
+Change: 2013-2019 minus 1995-2007,standardised_score,Spain,5,0.47940947783135
+Change: 2013-2019 minus 1995-2007,standardised_score,United Kingdom,5,-0.6842052590294366
+Change: 2013-2019 minus 1995-2007,standardised_score,United States,5,-0.616016046197091

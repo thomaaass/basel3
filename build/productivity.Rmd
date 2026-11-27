@@ -1,0 +1,1172 @@
+---
+title: "Productivity"
+pagetitle: "Productivity"
+output:
+  html_document:
+    theme: null
+    highlight: null
+    mathjax: null
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+```{css, echo=FALSE}
+body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.35;
+       color: #444; background: #fff; margin: 0; padding: 16px 24px 40px 244px; max-width: 860px; }
+#TOC { position: fixed; top: 0; left: 0; bottom: 0; width: 190px; padding: 14px 12px;
+       background: #f7f7f7; border-right: 1px solid #ddd; font-size: 11px; overflow-y: auto; }
+#TOC::before { content: "Contents"; font-weight: bold; color: #222; }
+#TOC ul { list-style: none; margin: 6px 0 0 0; padding: 0; }
+#TOC li { margin: 6px 0; }
+#TOC a { color: #336699; text-decoration: none; font-weight: bold; }
+h1.title { font-size: 17px; color: #222; margin: 8px 0 10px 0; }
+h1 { font-size: 16px; color: #222; margin: 26px 0 8px 0; }
+h2 { font-size: 14px; color: #222; margin: 20px 0 8px 0; }
+#TOC ul ul { margin: 4px 0 0 10px; }
+#TOC ul ul a { font-weight: normal; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; }
+th { background: #eee; color: #222; }
+table.growth { table-layout: fixed; width: 660px; max-width: 100%; }
+table.growth th, table.growth td { width: 16.66%; text-align: right; white-space: nowrap; }
+table.growth th:nth-child(-n+2), table.growth td.l { text-align: left; }
+table.growth tr.top td { font-weight: bold; color: #222; }
+table.credit { width: 760px; } table.credit th, table.credit td { width: 13%; }
+table.credit th:first-child { width: 22%; } table.credit th.c { text-align: center; }
+table.credit th { white-space: normal; vertical-align: bottom; }
+table.wide9 { width: 860px; } table.wide9 th, table.wide9 td { width: 9%; } table.wide9 th:first-child { width: 16%; }
+table.stats { width: 860px; } table.stats th, table.stats td { width: auto; }
+table.lit { table-layout: fixed; width: 100%; font-size: 11.5px; }
+table.lit th, table.lit td { text-align: left; vertical-align: top; padding: 5px 7px; }
+table.lit th:nth-child(1) { width: 15%; } table.lit th:nth-child(2) { width: 6%; }
+table.lit th:nth-child(3), table.lit th:nth-child(4) { width: 9%; } table.lit th:nth-child(7) { width: 21%; }
+table.lit a { color: #336699; }
+/* The literature table may run wider than the text column, up to the window width. */
+table.litwide { width: calc(100vw - 290px); min-width: 100%; max-width: 1300px; }
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5.8, dpi = 200)
+options(knitr.kable.NA = "")
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+base_year  <- 2007
+start_year <- 1990
+
+eu     <- c(DEU = "Germany", FRA = "France", ITA = "Italy", ESP = "Spain",
+            NLD = "Netherlands", SWE = "Sweden", BEL = "Belgium", AUT = "Austria",
+            DNK = "Denmark", FIN = "Finland", PRT = "Portugal")
+others <- c(GBR = "United Kingdom", CHE = "Switzerland", AUS = "Australia")
+countries <- c(USA = "United States", eu, others)
+big4   <- c("DEU", "FRA", "ITA", "ESP")
+agg_names <- c(EUALL = "EU-all", EU4 = "EU-4")
+```
+
+```{r data}
+# OECD Productivity Database: GDP per hour worked (constant prices, USD PPP) and total hours.
+cache <- "data/oecd_gdp_per_hour.csv"
+url <- paste0(
+  "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/",
+  paste(names(countries), collapse = "+"),
+  ".A.GDPHRS+HRSTO._T.USD_PPP_H+H.LR+_Z.N._Z.PPP+_Z?startPeriod=", start_year,
+  "&format=csvfile"
+)
+
+raw <- tryCatch(read.csv(url), error = function(e) NULL)
+if (!is.null(raw) && nrow(raw) > 0) {
+  dir.create("data", showWarnings = FALSE)
+  write.csv(raw, cache, row.names = FALSE)
+} else if (file.exists(cache)) {
+  raw <- read.csv(cache)   # OECD unreachable: use the last download
+} else {
+  stop("Could not download OECD data and no cached copy exists.")
+}
+
+lv <- raw |>
+  select(code = REF_AREA, year = TIME_PERIOD, MEASURE, OBS_VALUE) |>
+  pivot_wider(names_from = MEASURE, values_from = OBS_VALUE) |>
+  filter(code %in% names(countries), !is.na(GDPHRS)) |>
+  transmute(code, year, level = GDPHRS, hours = HRSTO, gdp = GDPHRS * HRSTO)
+
+# EU aggregates: total GDP / total hours of the members, from the first year
+# all members have data. EU-all = every EU member shown; EU-4 = the four largest.
+aggregate_eu <- function(members, code) {
+  d <- lv |> filter(code %in% members)
+  from <- d |> group_by(code) |> summarise(y = min(year)) |> pull(y) |> max()
+  d |> filter(year >= from) |> group_by(year) |>
+    summarise(level = sum(gdp) / sum(hours), gdp = sum(gdp)) |>
+    mutate(code = .env$code)
+}
+eu_avg  <- bind_rows(aggregate_eu(names(eu), "EUALL"), aggregate_eu(big4, "EU4"))
+eu_from <- min(eu_avg$year)
+
+# Order: US, EU average, EU members by size of economy, then the rest.
+last_year <- max(lv$year)
+eu_by_size <- lv |> filter(code %in% names(eu), year == last_year) |>
+  arrange(desc(gdp)) |> pull(code)
+ord   <- c("GBR", "USA", "EUALL", "EU4", eu_by_size, "CHE", "AUS")
+names_all <- c(countries, agg_names)
+
+prod <- bind_rows(lv, eu_avg) |>
+  group_by(code) |>
+  mutate(index = 100 * level / level[year == base_year]) |>
+  ungroup() |>
+  mutate(country = factor(names_all[code], levels = names_all[ord])) |>
+  arrange(country, year)
+
+# Plot styling (after the VAT companion charts): cream panel, horizontal gridlines,
+# lines labelled at the right-hand end. EU aggregates thick black; the smaller EU
+# members thin grey and unlabelled.
+bg <- "#FAF5EC"; ink <- "#1A1A1A"; grey <- "#6E6E6E"; grid <- "#E2DED2"
+theme_vat <- function() {
+  theme_minimal(base_size = 12) +
+    theme(
+      plot.background  = element_rect(fill = bg, colour = NA),
+      panel.background = element_rect(fill = bg, colour = NA),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(colour = grid, linewidth = 0.35),
+      plot.title.position = "plot",
+      plot.title    = element_text(face = "bold", colour = ink, size = 15),
+      plot.subtitle = element_text(colour = ink, size = 11, margin = margin(b = 10)),
+      axis.text = element_text(colour = grey, size = 10.5),
+      plot.margin = margin(16, 110, 12, 16)
+    )
+}
+small_eu <- setdiff(names(eu), big4)
+style <- tibble::tribble(
+  ~code,   ~col,      ~lty,    ~lwd,
+  "USA",   "#1F4A3A", "solid", 0.7,
+  "GBR",   "#A3223F", "solid", 0.7,
+  "DEU",   "#C98A1B", "solid", 0.7,
+  "FRA",   "#2F5D8A", "solid", 0.7,
+  "ITA",   "#4F9C8F", "solid", 0.7,
+  "ESP",   "#D2691E", "solid", 0.7,
+  "CHE",   "#7B5EA7", "solid", 0.7,
+  "AUS",   "#B5739D", "solid", 0.7,
+  "EUALL", ink,       "solid", 1.3,
+  "EU4",   ink,       "22",    1.3
+)
+main <- prod |> filter(!code %in% small_eu) |> inner_join(style, by = "code")
+
+# Nudge end-of-line labels apart so they don't overlap.
+spread_labels <- function(y, gap) {
+  o <- order(y); v <- y[o]
+  for (k in 1:500) {
+    moved <- FALSE
+    for (i in seq_len(length(v) - 1)) {
+      d <- v[i + 1] - v[i]
+      if (d < gap - 1e-9) {
+        v[i] <- v[i] - (gap - d) / 2; v[i + 1] <- v[i + 1] + (gap - d) / 2
+        moved <- TRUE
+      }
+    }
+    if (!moved) break
+  }
+  y[o] <- v
+  y
+}
+ends <- main |> filter(year == last_year) |>
+  mutate(y_lab = spread_labels(index, gap = 2.6))
+
+late <- prod |> filter(!code %in% names(agg_names)) |> group_by(country) |> summarise(y = min(year)) |> filter(y > start_year)
+```
+
+```{r ons}
+# ONS output per hour worked, whole economy (series LZVB, dataset PRDY). From the
+# 17 November 2026 release this uses the "component approach" to hours worked.
+ons_cache <- "data/ons_lzvb.csv"
+ons_url <- paste0("https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/",
+                  "labourproductivity/timeseries/lzvb/prdy/data")
+ons_json <- tryCatch(jsonlite::fromJSON(ons_url), error = function(e) NULL)
+if (!is.null(ons_json)) {
+  ons <- data.frame(year = as.integer(ons_json$years$date),
+                    value = suppressWarnings(as.numeric(ons_json$years$value)),
+                    released = substr(ons_json$description$releaseDate, 1, 10))
+  ons <- ons[!is.na(ons$value), ]
+  write.csv(ons, ons_cache, row.names = FALSE)
+} else if (file.exists(ons_cache)) {
+  ons <- read.csv(ons_cache)   # ONS unreachable: use the last download
+} else {
+  stop("Could not download ONS data and no cached copy exists.")
+}
+
+uk <- bind_rows(
+  prod |> filter(code == "GBR") |> transmute(series = "OECD", year, value = level),
+  ons  |> transmute(series = "ONS revised", year, value)
+) |>
+  filter(year >= min(ons$year), year <= min(last_year, max(ons$year))) |>
+  group_by(series) |>
+  mutate(index = 100 * value / value[year == base_year],
+         change = 100 * (index / lag(index) - 1),
+         cumul  = ifelse(year > base_year, index - 100, NA)) |>
+  ungroup()
+
+cagr <- function(s, a, b) {
+  v <- uk$index[uk$series == s]; names(v) <- uk$year[uk$series == s]
+  100 * ((v[as.character(b)] / v[as.character(a)])^(1 / (b - a)) - 1)
+}
+uk_last <- max(uk$year)
+```
+
+Generated `r format(Sys.time(), "%Y-%m-%d %H:%M")` · OECD Productivity Database ·
+`r min(prod$year)`–`r last_year`
+
+GDP per hour worked, constant prices, indexed to `r base_year` = 100.
+
+# Output per hour
+
+## Index, `r base_year` = 100
+
+```{r plot}
+ggplot(mapping = aes(year, index, group = code)) +
+  geom_hline(yintercept = 100, colour = ink, linewidth = 0.4) +
+  geom_line(data = filter(prod, code %in% small_eu), colour = "#CFC9BA", linewidth = 0.4) +
+  geom_line(data = main, aes(colour = col, linetype = lty, linewidth = lwd)) +
+  geom_segment(data = ends, aes(x = year + 0.3, xend = year + 0.9, y = index, yend = y_lab,
+                                colour = col), linewidth = 0.3) +
+  geom_text(data = ends, aes(x = year + 1.1, y = y_lab, label = country,
+                             fontface = ifelse(code %in% names(agg_names), "bold", "plain")),
+            hjust = 0, size = 3.4, colour = ink) +
+  scale_colour_identity() + scale_linetype_identity() + scale_linewidth_identity() +
+  scale_x_continuous(breaks = seq(start_year, last_year, 5), expand = c(0, 0)) +
+  coord_cartesian(xlim = c(start_year, last_year), clip = "off") +
+  labs(title = paste0("Productivity growth slowed almost everywhere after ", base_year),
+       subtitle = paste0("GDP per hour worked, ", base_year,
+                         " = 100. Grey lines are the other EU members"),
+       x = NULL, y = NULL) +
+  theme_vat()
+```
+
+## Growth before and after `r base_year`
+
+Mean annual growth in output per hour (log change, %), up to `r base_year` and from
+`r base_year + 1`. The p-value is from a Welch t-test of the difference in means.
+UK (ONS) is the revised ONS series, which starts in `r min(ons$year)`; see the appendix.
+
+```{r growth}
+# Mean annual log growth before and after the base year, with a Welch t-test.
+growth_stats <- function(d) {
+  d |>
+    group_by(country) |>
+    mutate(g = 100 * (log(index) - log(lag(index)))) |>
+    filter(!is.na(g)) |>
+    summarise(
+      from = min(year) - 1,
+      pre  = mean(g[year <= base_year]),
+      post = mean(g[year > base_year]),
+      p    = t.test(g[year > base_year], g[year <= base_year])$p.value
+    ) |>
+    ungroup() |>
+    mutate(country = as.character(country))
+}
+
+# HTML table; Pre and Post shaded on one common scale (darker blue = faster growth).
+growth_table <- function(g, bold) {
+  rng <- range(g$pre, g$post)
+  shade <- function(v) sprintf(' style="background: rgba(51,102,153,%.2f)"',
+                               0.65 * (v - rng[1]) / diff(rng))
+  cell <- function(x, attr = "") paste0("<td", attr, ">", x, "</td>")
+  rows <- paste0(
+    "<tr", ifelse(g$country %in% bold, ' class="top"', ""), ">",
+    cell(g$country, ' class="l"'),
+    cell(paste0(g$from, "\u2013", base_year), ' class="l"'),
+    cell(sprintf("%.2f", g$pre),  shade(g$pre)),
+    cell(sprintf("%.2f", g$post), shade(g$post)),
+    cell(sprintf("%+.2f", g$post - g$pre)),
+    cell(ifelse(g$p < 0.001, "<0.001", sprintf("%.3f", g$p))),
+    "</tr>", collapse = "\n"
+  )
+  head <- paste0("<th>", c("Country", "Pre period", "Pre",
+                           paste0("Post (", base_year, "\u2013", ")"),
+                           "Change (pp)", "p-value"), "</th>", collapse = "")
+  knitr::asis_output(paste0('<table class="growth"><tr>', head, "</tr>\n", rows, "</table>"))
+}
+
+growth <- growth_stats(prod)
+uk_ons <- uk |> filter(series == "ONS revised") |> mutate(country = "UK (ONS)") |> growth_stats()
+growth$country[growth$country == "United Kingdom"] <- "UK (OECD)"
+growth <- bind_rows(growth[1, ], uk_ons, growth[-1, ])   # ONS row directly under the UK
+growth_table(growth, bold = c("UK (OECD)", "UK (ONS)", "United States", agg_names))
+```
+
+# Concentration
+
+```{r concentration}
+# Affected share = bank share of credit x five-bank share, mean of 2005 to 2007.
+# Sources are pulled at knit time; saved copies in data/ are used if a pull fails.
+cc <- tibble::tribble(
+  ~code, ~iso2, ~name,            ~cgfs,
+  "GBR", "GB",  "United Kingdom", "United Kingdom",
+  "USA", "US",  "United States",  "United States",
+  "DEU", "DE",  "Germany",        "Germany",
+  "FRA", "FR",  "France",         "France",
+  "ITA", "IT",  "Italy",          "Italy",
+  "ESP", "ES",  "Spain",          "Spain",
+  "NLD", "NL",  "Netherlands",    "Netherlands",
+  "BEL", "BE",  "Belgium",        "Belgium",
+  "SWE", "SE",  "Sweden",         "Sweden",
+  "AUT", "AT",  "Austria",        NA,
+  "PRT", "PT",  "Portugal",       NA,
+  "DNK", "DK",  "Denmark",        NA,
+  "FIN", "FI",  "Finland",        NA,
+  "CHE", "CH",  "Switzerland",    "Switzerland",
+  "AUS", "AU",  "Australia",      "Australia"
+)
+stopifnot(setequal(cc$code, names(countries)))
+ecb_area <- setdiff(cc$iso2, c("US", "CH", "AU"))   # EU members in 2007, incl. the UK
+pre <- 2005:2007
+
+url_ecb_cr5 <- paste0("https://data-api.ecb.europa.eu/service/data/SSI/A.",
+                      paste(ecb_area, collapse = "+"),
+                      ".122C.S10.X.A1.Z0Z.Z?startPeriod=2005&endPeriod=2007&format=csvdata")
+url_cgfs    <- "https://www.bis.org/publications/cgfs-paper/cgfs60-datasets.xlsx"
+# BIS total credit statistics (dataflow WS_TC), quarterly: credit to the private non-financial
+# sector (P) from all sectors (A) and from banks (B), market value (M), domestic currency
+# (XDC), adjusted for breaks (A).
+url_tc      <- paste0("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.",
+                      paste(cc$iso2, collapse = "+"),
+                      ".P.A+B.M.XDC.A?startPeriod=2005&endPeriod=2007&format=csv")
+
+tc_cache <- "data/bis_total_credit.csv"
+tc_raw <- tryCatch(read.csv(url_tc), error = function(e) NULL)
+if (!is.null(tc_raw) && nrow(tc_raw) > 0) {
+  write.csv(tc_raw, tc_cache, row.names = FALSE)
+} else if (file.exists(tc_cache)) {
+  tc_raw <- read.csv(tc_cache)   # BIS unreachable: use the last download
+} else {
+  stop("Could not download BIS total credit data and no cached copy exists.")
+}
+stopifnot(all(tc_raw$TC_BORROWERS == "P"), all(tc_raw$VALUATION == "M"),
+          all(tc_raw$UNIT_TYPE == "XDC"), all(tc_raw$TC_ADJUST == "A"),
+          all(grepl("from (All sectors|Banks, total) at Market value", tc_raw$TITLE_TS)))
+# Bank share each quarter, then the mean of the 12 quarters.
+tc <- tc_raw |>
+  select(iso2 = BORROWERS_CTY, lender = TC_LENDERS, q = TIME_PERIOD, v = OBS_VALUE) |>
+  pivot_wider(names_from = lender, values_from = v) |>
+  group_by(iso2) |>
+  summarise(value = mean(100 * B / A), n = n()) |>
+  inner_join(cc, by = "iso2")
+stopifnot(nrow(tc) == nrow(cc), all(tc$n == 12))
+
+fetch <- function(url, ext) {
+  f <- tempfile(fileext = ext)
+  download.file(url, f, mode = "wb", quiet = TRUE, headers = c("User-Agent" = "Mozilla/5.0"))
+  f
+}
+# One CGFS annex table as country x year (long).
+cgfs_table <- function(file, sheet) {
+  x <- as.data.frame(readxl::read_excel(file, sheet = sheet, col_names = FALSE,
+                                        .name_repair = "minimal"))
+  num <- suppressWarnings(apply(x, 2, as.numeric))
+  pos <- which(num == 2000, arr.ind = TRUE)[1, ]          # header cell holding the first year
+  hdr <- pos[["row"]]; first <- pos[["col"]]
+  yrs <- as.integer(num[hdr, first:ncol(x)])
+  d <- x[(hdr + 1):nrow(x), ]
+  out <- data.frame(cgfs = rep(d[[first - 1]], times = length(yrs)),
+                    year = rep(yrs, each = nrow(d)),
+                    value = suppressWarnings(as.numeric(unlist(d[, first:ncol(x)]))))
+  out[!is.na(out$cgfs) & !is.na(out$value) & !is.na(out$year), ]
+}
+
+build_concentration <- function() {
+  row <- function(code, measure, value, years, source, url)
+    data.frame(code, measure, value, years, source, url)
+
+  # 1. ECB: share of the five largest credit institutions in total assets (CR5).
+  ecb <- read.csv(url_ecb_cr5) |>
+    group_by(iso2 = REF_AREA) |>
+    summarise(value = mean(OBS_VALUE), n = n(), v2007 = OBS_VALUE[TIME_PERIOD == 2007])
+  stopifnot(all(ecb$n == 3), setequal(ecb$iso2, ecb_area))
+  ecb <- inner_join(ecb, cc, by = "iso2")
+
+  # 2. BIS CGFS Paper 60 dataset, Annex Table 1.9 (five-bank share).
+  xl <- fetch(url_cgfs, ".xlsx")
+  t19 <- cgfs_table(xl, "Table 1.9") |> filter(year %in% pre) |> inner_join(cc, by = "cgfs")
+  cg <- t19 |> group_by(code) |>
+    summarise(v2007 = value[year == 2007][1], years = paste(range(year), collapse = "-"),
+              value = mean(value))
+  cg$years <- sub("^(\\d+)-\\1$", "\\1", cg$years)
+
+  non_ecb <- cg[cg$code %in% c("USA", "CHE", "AUS"), ]
+  overlap <- cg[cg$code %in% ecb$code, ]
+  cr5 <- bind_rows(
+    row(ecb$code, "cr5_primary", ecb$value, "2005-2007",
+        "ECB Banking structural statistical indicators (SSI), CR5", url_ecb_cr5),
+    row(non_ecb$code, "cr5_primary", non_ecb$value, non_ecb$years,
+        "BIS CGFS Papers No 60 dataset, Annex Table 1.9", url_cgfs))
+  aff <- inner_join(cr5, tc[, c("code", "value")], by = "code", suffix = c("", "_tc"))
+  out <- bind_rows(
+    cr5,
+    row(tc$code, "bank_credit_share", tc$value, "2005-2007",
+        "BIS total credit statistics (WS_TC): Q.<country>.P.B.M.XDC.A / Q.<country>.P.A.M.XDC.A",
+        url_tc),
+    row(aff$code, "affected_share", aff$value * aff$value_tc / 100, "2005-2007",
+        "bank_credit_share x cr5_primary / 100", ""),
+    row(ecb$code, "cr5_ecb_2007", ecb$v2007, "2007",
+        "ECB Banking structural statistical indicators (SSI), CR5", url_ecb_cr5),
+    row(overlap$code, "cr5_cgfs", overlap$value, overlap$years,
+        "BIS CGFS Papers No 60 dataset, Annex Table 1.9", url_cgfs),
+    row(overlap$code, "cr5_cgfs_2007", overlap$v2007, "2007",
+        "BIS CGFS Papers No 60 dataset, Annex Table 1.9", url_cgfs)
+  )
+  out$country <- cc$name[match(out$code, cc$code)]
+  out$pulled  <- as.character(Sys.Date())
+  out[order(out$measure, out$code), c("country", "code", "measure", "value", "years",
+                                      "source", "url", "pulled")]
+}
+
+conc_file <- "data/concentration.csv"
+conc <- tryCatch(build_concentration(), error = function(e) {
+  message("Concentration pull failed: ", conditionMessage(e)); NULL })
+if (!is.null(conc)) {
+  write.csv(conc, conc_file, row.names = FALSE)
+} else if (file.exists(conc_file)) {
+  conc <- read.csv(conc_file)
+} else {
+  stop("Could not build concentration data and no saved copy exists.")
+}
+
+cw <- conc |> select(code, country, measure, value) |>
+  pivot_wider(names_from = measure, values_from = value)
+stopifnot(!anyNA(cw$affected_share))
+
+# ECB against CGFS for the countries in both.
+ovl <- cw |> filter(!is.na(cr5_cgfs)) |>
+  transmute(country, ecb = cr5_primary, cgfs = cr5_cgfs, diff = cgfs - ecb,
+            ecb07 = cr5_ecb_2007, cgfs07 = cr5_cgfs_2007, diff07 = cgfs07 - ecb07) |>
+  arrange(desc(abs(diff)))
+n_over10 <- sum(abs(ovl$diff) > 10)
+bis_higher <- ovl$country[round(ovl$diff, 1) > 0]
+bis_lower  <- ovl$country[round(ovl$diff, 1) < 0]
+bis_same   <- ovl$country[round(ovl$diff, 1) == 0]
+```
+
+One measure of how much of each country's credit ran through its five largest banks before the
+crisis. It is a pre-crisis value, the mean of 2005 to 2007, because crisis mergers raised
+concentration afterwards.
+
+**Affected share = bank share of credit × five-bank share.**
+
+- **Bank share of credit.** Credit to the private non-financial sector from banks, divided by
+  credit to the private non-financial sector from all lenders. BIS total credit statistics, both
+  at market value in domestic currency, for all `r nrow(cc)` countries.
+- **Five-bank share.** Share of total banking-system assets held by the five largest credit
+  institutions. ECB for the `r length(ecb_area)` EU members (including the UK); BIS for the
+  United States, Switzerland and Australia.
+
+## Sources compared
+
+The ECB and BIS figures for the five-bank share, for the `r nrow(ovl)` countries in both.
+They differ by more than 10 points for `r n_over10` countries on the 2005 to 2007 mean, and for
+`r sum(abs(ovl$diff07) > 10)` in 2007 alone. The BIS figure is higher for
+`r length(bis_higher)` countries, lower for `r paste(sub("^Netherlands$", "the Netherlands", bis_lower), collapse = " and ")`
+(`r sprintf("%+.1f", ovl$diff[ovl$country %in% bis_lower])`) and the same for
+`r paste(bis_same, collapse = " and ")`.
+
+```{r overlap}
+f1 <- function(x) sprintf("%.1f", x)
+knitr::asis_output(paste0(
+  '<table class="growth"><tr><th>Country</th><th>ECB, 2005–07</th><th>BIS, 2005–07</th>',
+  "<th>Difference</th><th>ECB, 2007</th><th>BIS, 2007</th><th>Difference</th></tr>\n",
+  paste0('<tr><td class="l">', ovl$country, "</td><td>", f1(ovl$ecb), "</td><td>", f1(ovl$cgfs),
+         "</td><td>", sprintf("%+.1f", ovl$diff), "</td><td>", f1(ovl$ecb07), "</td><td>",
+         f1(ovl$cgfs07), "</td><td>", sprintf("%+.1f", ovl$diff07), "</td></tr>", collapse = "\n"),
+  "</table>"))
+```
+
+The BIS series for France starts in 2007, so its 2005 to 2007 figure is 2007 only.
+
+## Affected share
+
+```{r fig1, fig.height=4.8}
+ord1 <- cw$country[order(cw$affected_share)]
+draw_fig1 <- function() {
+  d <- data.frame(country = factor(cw$country, levels = ord1), x = cw$affected_share,
+                  open = cw$code %in% c("USA", "CHE", "AUS"))
+  p <- ggplot(d, aes(x, country)) +
+    geom_segment(aes(x = 0, xend = x, yend = country), colour = grid, linewidth = 0.5) +
+    geom_point(aes(fill = country == "United Kingdom"), shape = 21, size = 2.8,
+               colour = ink, stroke = 0.7) +
+    scale_fill_manual(values = c("FALSE" = ink, "TRUE" = "#A3223F"), guide = "none") +
+    geom_point(data = d[d$open, ], shape = 21, fill = bg, colour = ink, size = 2.8,
+               stroke = 0.7) +
+    scale_x_continuous(limits = c(0, 62), breaks = seq(0, 60, 10), expand = c(0, 0)) +
+    labs(title = "Affected share of credit, 2005–07",
+         subtitle = "Bank share of credit × five-bank share, %", x = NULL, y = NULL) +
+    theme_vat() +
+    theme(panel.grid.major.y = element_blank(),
+          panel.grid.major.x = element_line(colour = grid, linewidth = 0.35),
+          axis.text.y = element_text(colour = ink, size = 10))
+  print(p)
+}
+draw_fig1()
+```
+
+```{r fig1save, include=FALSE}
+# Save the figure as PNG and SVG.
+save_fig <- function(name, draw, width = 9, height = 4.8) {
+  dir.create("figures", showWarnings = FALSE)
+  png(file.path("figures", paste0(name, ".png")), width = width, height = height,
+      units = "in", res = 200)
+  draw(); dev.off()
+  svglite::svglite(file.path("figures", paste0(name, ".svg")), width = width, height = height)
+  draw(); dev.off()
+}
+save_fig("fig1_concentration", draw_fig1)
+```
+
+Hollow points use a five-bank share from the BIS dataset; the United Kingdom is in red.
+
+```{r conctable}
+ct <- cw[match(rev(ord1), cw$country), ]
+knitr::asis_output(paste0(
+  '<table class="growth"><tr><th>Country</th><th>Bank share of credit</th>',
+  "<th>Five-bank share</th><th>Affected share</th></tr>\n",
+  paste0('<tr><td class="l">', ct$country, "</td><td>", f1(ct$bank_credit_share), "</td><td>",
+         f1(ct$cr5_primary), "</td><td>", f1(ct$affected_share), "</td></tr>", collapse = "\n"),
+  "</table>"))
+```
+
+All three columns are percentages, mean of 2005 to 2007.
+
+## Affected share and the change in growth
+
+```{r corr, fig.height=5.2}
+# Change in growth = mean annual growth after 2007 minus before, from the growth table.
+# Aggregates (EU-all, EU-4) are left out. The UK uses the OECD series; ONS is shown as a check.
+chg <- growth |> mutate(change = post - pre,
+                        name = ifelse(country == "UK (OECD)", "United Kingdom", country))
+cd <- cw |> select(code, country, affected_share) |>
+  inner_join(chg[, c("name", "change")], by = c("country" = "name"))
+stopifnot(nrow(cd) == nrow(cc))
+uk_ons_change <- chg$change[chg$country == "UK (ONS)"]
+
+corr_stats <- function(x, y, label) {
+  set.seed(1)
+  r <- cor(x, y)
+  perm <- replicate(10000, cor(x, sample(y)))
+  data.frame(label, n = length(x), pearson = r, spearman = cor(x, y, method = "spearman"),
+             p = mean(abs(perm) >= abs(r)))
+}
+
+draw_fig2 <- function() {
+  uk_pt <- data.frame(affected_share = cd$affected_share[cd$code == "GBR"],
+                      change = uk_ons_change, country = "UK (ONS)")
+  p <- ggplot(cd, aes(affected_share, change)) +
+    geom_hline(yintercept = 0, colour = grey, linewidth = 0.35) +
+    geom_point(aes(fill = code == "GBR"), shape = 21, size = 2.8, colour = ink, stroke = 0.7) +
+    geom_point(data = uk_pt, shape = 21, fill = bg, colour = "#A3223F", size = 2.8,
+               stroke = 0.9) +
+    geom_text(aes(label = country, hjust = ifelse(code == "FRA", 0.5, 0),
+                  x = affected_share + ifelse(code == "FRA", 0, 0.8),
+                  y = change + ifelse(code == "FRA", -0.11, ifelse(code == "PRT", -0.04, 0))),
+              size = 3.3, colour = ink, vjust = 0.35) +
+    geom_text(data = uk_pt, aes(label = country), size = 3.3, colour = "#A3223F", hjust = 0.5,
+              vjust = 2) +
+    scale_fill_manual(values = c("FALSE" = ink, "TRUE" = "#A3223F"), guide = "none") +
+    scale_x_continuous(limits = c(0, 62), breaks = seq(0, 60, 10), expand = c(0, 0)) +
+    labs(title = "Affected share and the change in productivity growth",
+         subtitle = sprintf("Change in mean annual growth after %d (points) against affected share (%%), n = %d",
+                            base_year, nrow(cd)),
+         x = NULL, y = NULL) +
+    theme_vat() +
+    theme(panel.grid.major.x = element_line(colour = grid, linewidth = 0.35),
+          plot.margin = margin(16, 24, 12, 16))
+  print(p)
+}
+draw_fig2()
+```
+
+```{r fig2save, include=FALSE}
+save_fig("fig2_affected_vs_growth", draw_fig2, height = 5.2)
+```
+
+## Weaknesses
+
+- **Assets, not loans.** The five-bank share measures the five largest banks' share of banking
+  assets, not their share of lending.
+- **Top five.** "Top five" is not a regulatory threshold.
+- **Two sources.** The United States, Switzerland and Australia five-bank shares come from the
+  BIS dataset, not the ECB.
+- **United Kingdom.** The UK five-bank share is understated. The ECB measure counts every bank
+  resident in the UK, including foreign banks' wholesale business in London. That enlarges the
+  total the five largest banks are divided by, so their share looks smaller than their share of
+  lending to UK households and firms.
+
+# Credit
+
+```{r credit}
+# Real credit growth before the crisis and after Basel III, against the affected share.
+# Countries added to the 15 above: both BIS credit series from 1995 and a pre-crisis
+# five-bank share from the ECB or the BIS CGFS dataset.
+added <- tibble::tribble(
+  ~code, ~iso2, ~name,     ~cgfs,
+  "CAN", "CA",  "Canada",  "Canada",
+  "JPN", "JP",  "Japan",   "Japan",
+  "KOR", "KR",  "Korea",   "Korea",
+  "GRC", "GR",  "Greece",  NA
+)
+cc2 <- bind_rows(cc, added)
+
+# Date the Basel III capital rules came into force.
+eu_date <- "2014-01-01"
+b3 <- tibble::tribble(
+  ~iso2, ~date,        ~source, ~url,
+  "CH",  "2013-01-01", "Basel Committee, RCAP assessment of Basel III regulations: Switzerland (June 2013)", "https://www.bis.org/bcbs/implementation/l2_ch.pdf",
+  "AU",  "2013-01-01", "Basel Committee, RCAP assessment of Basel III regulations in Australia (March 2014)", "https://www.bis.org/bcbs/implementation/l2_au.pdf",
+  "CA",  "2013-01-01", "Basel Committee, RCAP assessment of Basel III regulations: Canada (June 2014)", "https://www.bis.org/bcbs/implementation/l2_ca.pdf",
+  "JP",  "2013-03-31", "Basel Committee, Basel III regulatory consistency assessment (Level 2): Japan (October 2012)", "https://www.bis.org/bcbs/implementation/l2_jp.pdf",
+  "KR",  "2013-12-01", "Basel Committee, RCAP assessment of Basel III risk-based capital regulations: Korea (September 2016)", "https://www.bis.org/bcbs/publ/d380.pdf",
+  "US",  "2014-01-01", "Federal Register, 11 October 2013, Regulatory Capital Rules (final rule), mandatory compliance dates", "https://www.govinfo.gov/content/pkg/FR-2013-10-11/html/2013-21653.htm"
+)
+eu_iso <- setdiff(cc2$iso2, b3$iso2)
+b3 <- bind_rows(b3, data.frame(iso2 = eu_iso, date = eu_date,
+  source = "Regulation (EU) No 575/2013 (Capital Requirements Regulation), Article 521",
+  url = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013R0575"))
+b3$date <- as.Date(b3$date)
+# After-window starts from the last quarter-end on or before the date.
+qlab <- function(d) { d <- as.POSIXlt(d); sprintf("%d-Q%d", d$year + 1900, d$mon %/% 3 + 1) }
+b3$start_q <- ifelse(format(b3$date + 1, "%d") == "01" & as.POSIXlt(b3$date + 1)$mon %% 3 == 0,
+                     qlab(b3$date), qlab(as.Date(cut(b3$date, "quarter")) - 1))
+
+cached <- function(url, cache) {
+  x <- tryCatch(read.csv(url), error = function(e) NULL)
+  if (!is.null(x) && nrow(x) > 0) { write.csv(x, cache, row.names = FALSE); x }
+  else if (file.exists(cache)) read.csv(cache)
+  else stop("Could not download ", cache, " and no cached copy exists.")
+}
+# BIS total credit, 1995 to 2019, same series as the affected share.
+url_tc_long <- paste0("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.",
+                      paste(cc2$iso2, collapse = "+"),
+                      ".P.A+B.M.XDC.A?startPeriod=1995&endPeriod=2019&format=csv")
+# BIS consumer prices, monthly index (2010 = 100).
+url_cpi <- paste0("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.",
+                  paste(cc2$iso2, collapse = "+"),
+                  ".628?startPeriod=1995-01&endPeriod=2019-12&format=csv")
+tcl_raw <- cached(url_tc_long, "data/bis_total_credit_long.csv")
+cpi_raw <- cached(url_cpi, "data/bis_cpi.csv")
+stopifnot(all(tcl_raw$VALUATION == "M"), all(tcl_raw$UNIT_TYPE == "XDC"),
+          all(tcl_raw$TC_ADJUST == "A"), all(cpi_raw$UNIT_MEASURE == 628))
+
+tcl <- tcl_raw |> transmute(iso2 = BORROWERS_CTY, lender = TC_LENDERS, q = TIME_PERIOD,
+                            v = OBS_VALUE)
+cpi <- cpi_raw |>
+  transmute(iso2 = REF_AREA, p = OBS_VALUE,
+            q = sprintf("%s-Q%d", substr(TIME_PERIOD, 1, 4),
+                        (as.integer(substr(TIME_PERIOD, 6, 7)) - 1) %/% 3 + 1)) |>
+  group_by(iso2, q) |> summarise(p = mean(p), n = n(), .groups = "drop")
+real <- inner_join(tcl, cpi, by = c("iso2", "q")) |> mutate(r = v / p)
+stopifnot(all(cpi$n == 3), nrow(real) == nrow(cc2) * 2 * 100, !anyNA(real$r))
+
+# Affected share for the added countries, built the same way as for the 15.
+build_added <- function() {
+  row <- function(code, measure, value, years, source, url)
+    data.frame(code, measure, value, years, source, url)
+  ecb_add <- added$iso2[is.na(added$cgfs)]
+  u <- paste0("https://data-api.ecb.europa.eu/service/data/SSI/A.", paste(ecb_add, collapse = "+"),
+              ".122C.S10.X.A1.Z0Z.Z?startPeriod=2005&endPeriod=2007&format=csvdata")
+  ecb <- read.csv(u) |> group_by(iso2 = REF_AREA) |>
+    summarise(value = mean(OBS_VALUE), n = n()) |> inner_join(added, by = "iso2")
+  stopifnot(all(ecb$n == 3), nrow(ecb) == length(ecb_add))
+  cg <- cgfs_table(fetch(url_cgfs, ".xlsx"), "Table 1.9") |> filter(year %in% pre) |>
+    inner_join(added, by = "cgfs") |> group_by(code) |> summarise(value = mean(value), n = n())
+  stopifnot(all(cg$n == 3), nrow(cg) == sum(!is.na(added$cgfs)))
+  cr5 <- bind_rows(
+    row(ecb$code, "cr5_primary", ecb$value, "2005-2007",
+        "ECB Banking structural statistical indicators (SSI), CR5", u),
+    row(cg$code, "cr5_primary", cg$value, "2005-2007",
+        "BIS CGFS Papers No 60 dataset, Annex Table 1.9", url_cgfs))
+  bs <- tcl |> filter(substr(q, 1, 4) %in% pre, iso2 %in% added$iso2) |>
+    pivot_wider(names_from = lender, values_from = v) |> group_by(iso2) |>
+    summarise(value = mean(100 * B / A)) |> inner_join(added, by = "iso2")
+  aff <- inner_join(cr5, bs[, c("code", "value")], by = "code", suffix = c("", "_tc"))
+  out <- bind_rows(
+    cr5,
+    row(bs$code, "bank_credit_share", bs$value, "2005-2007",
+        "BIS total credit statistics (WS_TC): Q.<country>.P.B.M.XDC.A / Q.<country>.P.A.M.XDC.A",
+        url_tc_long),
+    row(aff$code, "affected_share", aff$value * aff$value_tc / 100, "2005-2007",
+        "bank_credit_share x cr5_primary / 100", ""))
+  out$country <- added$name[match(out$code, added$code)]
+  out$pulled  <- as.character(Sys.Date())
+  out[order(out$measure, out$code), c("country", "code", "measure", "value", "years",
+                                      "source", "url", "pulled")]
+}
+added_file <- "data/concentration_added.csv"
+conc_add <- tryCatch(build_added(), error = function(e) {
+  message("Added-country pull failed: ", conditionMessage(e)); NULL })
+if (!is.null(conc_add)) write.csv(conc_add, added_file, row.names = FALSE) else
+  if (file.exists(added_file)) conc_add <- read.csv(added_file) else
+    stop("Could not build concentration data for the added countries.")
+cw_add <- conc_add |> select(code, country, measure, value) |>
+  pivot_wider(names_from = measure, values_from = value)
+aff_all <- bind_rows(cw[, names(cw_add)], cw_add)
+
+# Mean annual real growth between two quarter-ends (log points per year).
+rate <- function(i, l, q0, q1) {
+  x <- real[real$iso2 == i & real$lender == l, ]
+  nq <- match(q1, sort(x$q)) - match(q0, sort(x$q))
+  100 * (log(x$r[x$q == q1]) - log(x$r[x$q == q0])) / (nq / 4)
+}
+cg <- cc2 |> select(code, iso2, country = name) |>
+  inner_join(b3[, c("iso2", "date", "start_q")], by = "iso2") |>
+  inner_join(aff_all[, c("code", "bank_credit_share", "cr5_primary", "affected_share")],
+             by = "code") |>
+  rowwise() |>
+  mutate(bank_pre  = rate(iso2, "B", "1995-Q4", "2007-Q4"),
+         bank_own  = rate(iso2, "B", start_q,   "2019-Q4"),
+         bank_shr  = rate(iso2, "B", "2012-Q4", "2019-Q4"),
+         total_pre = rate(iso2, "A", "1995-Q4", "2007-Q4"),
+         total_own = rate(iso2, "A", start_q,   "2019-Q4"),
+         total_shr = rate(iso2, "A", "2012-Q4", "2019-Q4")) |>
+  ungroup() |>
+  mutate(original = code %in% cc$code)
+stopifnot(nrow(cg) == nrow(cc2), !anyNA(cg))
+write.csv(cg |> mutate(pulled = as.character(Sys.Date())), "data/credit_growth.csv",
+          row.names = FALSE)
+```
+
+Did real credit growth slow after Basel III took effect, and did it slow more where the affected
+share was higher? Credit is credit to the private non-financial sector from the BIS total credit
+statistics, the series behind the affected share: from banks, and from all lenders. Both are
+deflated by consumer prices (BIS, quarterly average).
+
+The sample is the `r nrow(cc)` countries above plus `r paste(added$name, collapse = ", ")`, which
+have the same data. The Basel III capital rules came into force between
+`r trimws(format(min(b3$date), "%e %B %Y"))` and `r trimws(format(max(b3$date), "%e %B %Y"))`;
+`r sum(b3$date == as.Date(eu_date))` of the `r nrow(b3)` countries share
+`r trimws(format(as.Date(eu_date), "%e %B %Y"))`. Dates and sources are in `build/data_log.md`.
+
+## Real credit over time
+
+```{r creditseries, fig.height=4.8, fig.keep="last"}
+# Real credit, 100 at each country's own Basel III date (the quarter-end on or before it).
+# Coloured lines as in the productivity plot; grey lines are the other countries.
+series <- real |> inner_join(cc2[, c("iso2", "code", "name")], by = "iso2") |>
+  inner_join(b3[, c("iso2", "start_q")], by = "iso2") |>
+  group_by(iso2, lender) |>
+  mutate(index = 100 * r / r[q == start_q],
+         t = as.integer(substr(q, 1, 4)) + as.integer(substr(q, 7, 7)) / 4) |> ungroup()
+b3_band <- as.numeric(format(range(b3$date), "%Y")) + c(0, 0)
+draw_series <- function(l, sub) {
+  d  <- series[series$lender == l, ]
+  hi <- inner_join(d, style, by = "code")
+  e  <- hi[hi$q == "2019-Q4", ]; e$y_lab <- spread_labels(e$index, gap = diff(range(d$index)) / 24)
+  ggplot(mapping = aes(t, index, group = code)) +
+    annotate("rect", xmin = b3_band[1], xmax = b3_band[2], ymin = -Inf, ymax = Inf,
+             fill = "#E2DED2", alpha = 0.7) +
+    annotate("text", x = mean(b3_band), y = max(d$index), label = "Basel III", size = 2.9,
+             colour = grey, vjust = 1) +
+    geom_hline(yintercept = 100, colour = ink, linewidth = 0.4) +
+    geom_line(data = d[!d$code %in% style$code, ], colour = "#CFC9BA", linewidth = 0.4) +
+    geom_line(data = hi, aes(colour = col), linewidth = 0.7) +
+    geom_segment(data = e, aes(x = t + 0.3, xend = t + 1.1, y = index, yend = y_lab,
+                               colour = col), linewidth = 0.3) +
+    geom_text(data = e, aes(x = t + 1.4, y = y_lab, label = name), hjust = 0, size = 2.9,
+              colour = ink) +
+    scale_colour_identity() +
+    scale_x_continuous(breaks = seq(1995, 2015, 10), expand = c(0, 0)) +
+    coord_cartesian(xlim = c(1995, 2020), clip = "off") +
+    labs(title = sub, x = NULL, y = NULL) +
+    theme_vat() +
+    theme(plot.title = element_text(face = "bold", size = 10.5, colour = ink),
+          plot.margin = margin(6, 86, 8, 12))
+}
+# Banks and all lenders side by side under one title.
+draw_fig5 <- function() {
+  grid::grid.newpage()
+  grid::grid.rect(gp = grid::gpar(fill = bg, col = NA))
+  grid::pushViewport(grid::viewport(layout = grid::grid.layout(
+    2, 2, heights = grid::unit(c(0.16, 1), "null"))))
+  top <- grid::viewport(layout.pos.row = 1, layout.pos.col = 1:2)
+  grid::grid.text("Real credit before and after Basel III", x = grid::unit(14, "pt"),
+                  y = grid::unit(0.68, "npc"), just = "left",
+                  gp = grid::gpar(fontface = "bold", fontsize = 15, col = ink), vp = top)
+  grid::grid.text(paste0("Real credit to the private non-financial sector, 100 at each country's ",
+                         "Basel III date. Grey lines are the other countries"),
+                  x = grid::unit(14, "pt"), y = grid::unit(0.22, "npc"), just = "left",
+                  gp = grid::gpar(fontsize = 10.5, col = ink), vp = top)
+  print(draw_series("B", "From banks"), vp = grid::viewport(layout.pos.row = 2, layout.pos.col = 1))
+  print(draw_series("A", "From all lenders"),
+        vp = grid::viewport(layout.pos.row = 2, layout.pos.col = 2))
+}
+draw_fig5()
+```
+
+```{r creditseriessave, include=FALSE}
+save_fig("fig5_real_credit", draw_fig5, height = 4.8)
+```
+
+The band runs from `r trimws(format(min(b3$date), "%e %B %Y"))` to
+`r trimws(format(max(b3$date), "%e %B %Y"))`, the range of Basel III dates. Each line is set to
+100 at the quarter-end on or before its own country's date.
+
+Real bank credit grew more slowly after Basel III than from 1995 to 2007 in
+`r sum(cg$bank_own < cg$bank_pre)` of the `r nrow(cg)` countries, and total credit in
+`r sum(cg$total_own < cg$total_pre)`. The earlier period was a credit boom in most of these
+countries, so a slowdown measured against it is partly the boom ending. The figures by country
+are in the appendix.
+
+## Change in credit growth and the affected share
+
+The change in credit growth is growth after Basel III minus growth from end-1995 to end-2007.
+The after-window is measured two ways:
+
+- **Own date.** From each country's Basel III date to end-2019. This is the window the question
+  asks about, but it starts between end-2012 and end-2013 depending on the country.
+- **2013–19.** End-2012 to end-2019 for every country.
+
+The shared window is needed because the own-date windows do not cover the same years. A country
+with an earlier date has an extra year in its average, so part of any difference between
+countries could come from that year and not from the country. With one window, every country is
+measured over the same years. The figures use the shared window; the tables show both.
+
+```{r creditfig, fig.height=4.6, fig.keep="last"}
+cg <- cg |> mutate(bank_change = bank_own - bank_pre, total_change = total_own - total_pre,
+                   bank_change_s = bank_shr - bank_pre, total_change_s = total_shr - total_pre)
+# Two panels: the raw association, and the same after taking out of both variables their
+# association with credit growth before 2008 (a partial-regression plot). The slope in the
+# right panel equals the affected-share coefficient in the regression below.
+draw_pair <- function(ycol, precol, title, left1 = character(), left2 = character()) {
+  d <- data.frame(x = cg$affected_share, y = cg[[ycol]], pre = cg[[precol]], iso2 = cg$iso2)
+  r <- data.frame(x = resid(lm(x ~ pre, d)), y = resid(lm(y ~ pre, d)), iso2 = d$iso2)
+  one_panel <- function(d, sub, xlab, left) {
+    b <- coef(lm(y ~ x, d))[[2]]
+    d$lf <- d$iso2 %in% left          # labels placed to the left of the point
+    d$lx <- d$x + ifelse(d$lf, -1, 1) * diff(range(d$x)) * 0.012
+    ggplot(d, aes(x, y)) +
+      geom_hline(yintercept = 0, colour = grey, linewidth = 0.35) +
+      geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = grey, linewidth = 0.6) +
+      geom_point(aes(fill = iso2 == "GB"), shape = 21, size = 2.4, colour = ink, stroke = 0.6) +
+      geom_text(aes(x = lx, label = iso2, hjust = ifelse(lf, 1, 0)), size = 2.9, colour = ink,
+                vjust = -0.7) +
+      scale_fill_manual(values = c("FALSE" = ink, "TRUE" = "#A3223F"), guide = "none") +
+      scale_x_continuous(expand = expansion(mult = c(0.06, 0.1))) +
+      scale_y_continuous(expand = expansion(mult = c(0.06, 0.1))) +
+      labs(title = sub, subtitle = sprintf("Slope: %+.2f points per 10 points of affected share", 10 * b),
+           x = xlab, y = NULL) +
+      theme_vat() +
+      theme(plot.title = element_text(face = "bold", size = 10.5, colour = ink),
+            plot.subtitle = element_text(size = 9.5, colour = grey, margin = margin(b = 6)),
+            axis.title.x = element_text(size = 9.5, colour = grey, margin = margin(t = 6)),
+            panel.grid.major.x = element_line(colour = grid, linewidth = 0.35),
+            plot.margin = margin(6, 14, 8, 14))
+  }
+  grid::grid.newpage()
+  grid::grid.rect(gp = grid::gpar(fill = bg, col = NA))
+  grid::pushViewport(grid::viewport(layout = grid::grid.layout(
+    2, 2, heights = grid::unit(c(0.12, 1), "null"))))
+  grid::grid.text(title, x = grid::unit(14, "pt"), just = "left",
+                  gp = grid::gpar(fontface = "bold", fontsize = 15, col = ink),
+                  vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 1:2))
+  print(one_panel(d, "Unadjusted", "Affected share, %", left1),
+        vp = grid::viewport(layout.pos.row = 2, layout.pos.col = 1))
+  print(one_panel(r, "Conditioned on credit growth before 2008", "Affected share, residual", left2),
+        vp = grid::viewport(layout.pos.row = 2, layout.pos.col = 2))
+}
+draw_fig3 <- function() draw_pair("bank_change_s", "bank_pre",
+                                  "Affected share and the change in bank credit growth",
+                                  left1 = c("AU", "CA"), left2 = c("FI", "NL", "CA"))
+draw_fig3()
+```
+
+```{r creditfig2, fig.height=4.6, fig.keep="last"}
+draw_fig4 <- function() draw_pair("total_change_s", "total_pre",
+                                  "Affected share and the change in total credit growth",
+                                  left1 = c("BE", "IT"), left2 = c("DE"))
+draw_fig4()
+```
+
+```{r creditfigsave, include=FALSE}
+save_fig("fig3_affected_vs_bank_credit", draw_fig3, height = 4.6)
+save_fig("fig4_affected_vs_total_credit", draw_fig4, height = 4.6)
+```
+
+Each point is a country (n = `r nrow(cg)`); the United Kingdom is in red. The vertical axis is the
+change in mean annual real credit growth, 2013–19 against 1995–2007, in points. The right-hand
+panel takes out of both variables their association with credit growth before 2008, so its slope
+is the affected-share coefficient in the tables below. The layout follows the longer paper
+([summary](lending_blog.html)).
+
+```{r creditstats}
+# Correlations, and one regression per row: change ~ affected share + growth before 2008,
+# with HC3 standard errors.
+hc3 <- function(m) {
+  X <- model.matrix(m); e <- resid(m) / (1 - hatvalues(m)); B <- solve(crossprod(X))
+  sqrt(diag(B %*% crossprod(X * e) %*% B))
+}
+one <- function(d, y, pre_col, sample, window) {
+  s <- corr_stats(d$affected_share, d[[y]], sample)
+  m <- lm(reformulate(c("affected_share", pre_col), y), d); se <- hc3(m)
+  cbind(s, window, b = 10 * coef(m)[[2]], b_se = 10 * se[[2]], g = coef(m)[[3]], g_se = se[[3]])
+}
+samples <- list("All 19" = cg,
+                "Without Greece and Spain" = cg[!cg$code %in% c("GRC", "ESP"), ])
+stats_for <- function(own, shr, pre_col) bind_rows(lapply(names(samples), function(s) bind_rows(
+  one(samples[[s]], own, pre_col, s, "Own date"), one(samples[[s]], shr, pre_col, s, "2013–19"))))
+stats_table <- function(st) knitr::asis_output(paste0(
+  '<table class="growth stats"><tr><th>Sample</th><th>After-window</th><th>n</th><th>Pearson</th>',
+  "<th>Spearman</th><th>Permutation p</th><th>Affected share (SE)</th>",
+  "<th>Growth before (SE)</th></tr>\n",
+  paste0('<tr><td class="l">', st$label, '</td><td class="l">', st$window, "</td><td>", st$n,
+         "</td><td>", sprintf("%+.2f", st$pearson), "</td><td>", sprintf("%+.2f", st$spearman),
+         "</td><td>", sprintf("%.2f", st$p), "</td><td>", sprintf("%+.2f (%.2f)", st$b, st$b_se),
+         "</td><td>", sprintf("%+.2f (%.2f)", st$g, st$g_se), "</td></tr>", collapse = "\n"),
+  "</table>"))
+st_bank  <- stats_for("bank_change", "bank_change_s", "bank_pre")
+st_total <- stats_for("total_change", "total_change_s", "total_pre")
+```
+
+Change in bank credit growth against the affected share:
+
+```{r statsbank}
+stats_table(st_bank)
+```
+
+Change in total credit growth against the affected share:
+
+```{r statstotal}
+stats_table(st_total)
+```
+
+The last two columns are from one regression per row: the change in credit growth on the affected
+share and credit growth before 2008. The affected-share coefficient is points of growth per 10
+points of affected share. Standard errors are heteroskedasticity-robust (HC3). The permutation
+p-value is for the Pearson correlation, from 10,000 shuffles.
+
+```{r statsvals, include=FALSE}
+pick <- function(st, s, w = "Own date") st[st$label == s & st$window == w, ]
+ba <- pick(st_bank, "All 19"); bg_ <- pick(st_bank, "Without Greece and Spain")
+ta <- pick(st_total, "All 19"); tg <- pick(st_total, "Without Greece and Spain")
+```
+
+- **Bank credit, all `r ba$n`.** A higher affected share is associated with a larger fall in
+  bank credit growth (correlation `r sprintf("%+.2f", ba$pearson)`, p = `r sprintf("%.2f", ba$p)`).
+- **Greece and Spain.** Without them the correlation is `r sprintf("%+.2f", bg_$pearson)`
+  (p = `r sprintf("%.2f", bg_$p)`).
+- **Total credit.** The correlations have the same sign and are weaker:
+  `r sprintf("%+.2f", ta$pearson)` for all `r ta$n` and `r sprintf("%+.2f", tg$pearson)` without
+  Greece and Spain.
+- **Controlling for growth before 2008.** The affected share is not associated with the change
+  in credit growth in either sample: its coefficient is positive and no larger than about one
+  standard error throughout. Credit growth before 2008 is strongly associated with the change:
+  countries where credit grew fastest before the crisis slowed the most.
+- **Windows.** The own-date and shared after-windows give the same picture.
+- **Longer paper.** A longer paper ([summary](lending_blog.html)) rebuilds these figures
+  from the raw data and finds the same reversal when each country is dropped in turn.
+
+# Literature
+
+The claim that bank regulation after 2009 cut lending and growth holds two separate questions.
+Did higher capital requirements slow credit from banks? And if so, did other lenders make up
+the difference, so that total credit held up? Each work is rated on the quality of its evidence
+(high, medium, low) and on what it finds for each question. The ratings are judgements. Works
+that find bank credit slowed come first, strongest evidence first.
+
+<table class="lit litwide">
+<tr><th>Work</th><th>Evidence quality</th><th>Did regulation slow bank credit?</th><th>Did other lenders fill the gap?</th><th>What it tests</th><th>Data and method</th><th>Finding</th><th>What it does not do</th></tr>
+<tr><td>Gropp, Mosk, Ongena and Wix (2019), <a href="https://doi.org/10.1093/rfs/hhy052">Banks Response to Higher Capital Requirements: Evidence from a Quasi-Natural Experiment</a>, Review of Financial Studies 32(1): 266–299</td><td>High</td><td>Yes</td><td>No, for the firms affected</td><td>How banks adjust their balance sheets to higher capital requirements, and whether that reaches the firms that borrow from them.</td><td>The 2011 EBA capital exercise. 48 treated and 144 untreated European banks, difference-in-differences with matching; syndicated loans and firm accounts.</td><td>Treated banks raised their capital ratios by cutting risk-weighted assets (16 points relative to controls), not by raising more equity than controls. Their syndicated credit supply fell 17 points, and firms reliant on them had lower asset, investment and sales growth. (Magnitudes from the working-paper version.)</td><td>One shock, and effects relative to other banks. No aggregate estimate, no comparison by market structure, no US comparison.</td></tr>
+<tr><td>Galardo and Vacca (2022), <a href="https://www.bancaditalia.it/pubblicazioni/temi-discussione/2022/2022-1372/en_tema_1372.pdf">Higher capital requirements and credit supply: evidence from Italy</a>, Banca d’Italia Working Paper 1372</td><td>High</td><td>Yes</td><td>Only partly</td><td>The effect of higher risk-based capital requirements on credit supply, using the implementation of Basel III in Italy.</td><td>Bank loans to Italian firms matched to firm and bank characteristics. Compares banks affected more and less by the new requirements.</td><td>Higher requirements are “associated with credit tightening in the early years after the reform”. Firms borrowing more from less capitalised banks “were only partially able to switch their lenders; they experienced worsening lending conditions and invested less”.</td><td>One country, early years only; the authors “do not address the steady state impact”. Borrowing from non-banks and markets is not fully measured.</td></tr>
+<tr><td>Anguren, Jiménez and Peydró (2025), <a href="https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/25/Files/dt2508e.pdf">Bank capital requirements and risk-taking: Evidence from Basel III</a>, Banco de España Working Paper 2508</td><td>High</td><td>Yes</td><td>No, among banks</td><td>Short-term effects of tighter and looser capital requirements on credit supply and risk-taking, using Basel III and the EU capital relief for SME loans.</td><td>Spanish credit register matched to firm and bank data.</td><td>“Tighter capital requirements reduce the supply of bank credit to firms”, and the effects “are also important at the firm-level for total credit availability and for firm survival”.</td><td>One country, short-term, in a crisis period. Total credit here is credit from all banks; non-bank lenders are not covered.</td></tr>
+<tr><td>Bednarek, Briukhova, Ongena and von Westernhagen (2023), <a href="https://www.bundesbank.de/resource/blob/916984/2eee2064414553011a42347ba699ed22/mL/2023-10-24-dkp-26-data.pdf">Effects of bank capital requirements on lending by banks and non-bank financial institutions</a>, Bundesbank Discussion Paper 26/2023</td><td>High</td><td>Yes</td><td>Partly</td><td>How a sudden rise in capital requirements changes lending by the affected banks and by non-bank lenders.</td><td>German credit register around the 2011 EBA capital exercise, difference-in-differences.</td><td>Insurance companies, financial enterprises, factoring companies and banks outside the exercise “expand their corporate lending relative to EBA banks”.</td><td>The 2011 exercise, not Basel III; one country. Measured relative to the affected banks, so it does not give the change in total credit.</td></tr>
+<tr><td>Lee, Lee and Paluszynski (2024), <a href="https://doi.org/10.1093/restud/rdad105">Capital Regulation and Shadow Finance: A Quantitative Analysis</a>, Review of Economic Studies 91(5): 3047–3084</td><td>High</td><td>Yes</td><td>Yes</td><td>The effect of higher bank capital requirements on bank lending and the spillover to non-bank lenders.</td><td>Korea. Firm–lender matched credit data for listed firms, using the staggered Basel III rollout, plus a calibrated general-equilibrium model.</td><td>“Basel III coincided with a 25% decline in credit from regulated banks, and an increase of similar magnitude from non-bank (shadow) lenders.”</td><td>One country, and credit to listed firms only. No test of growth.</td></tr>
+<tr><td>Corbae and D’Erasmo (2019), <a href="https://www.nber.org/papers/w25424">Capital Requirements in a Quantitative Model of Banking Industry Dynamics</a>, NBER Working Paper 25424; published as <a href="https://doi.org/10.3982/ECTA16930">Capital Buffers in a Quantitative Model of Banking Industry Dynamics</a>, Econometrica 89(6), 2021</td><td>Medium</td><td>Yes, in the model</td><td>Yes, in the model</td><td>How higher capital requirements change bank failure, lending, loan rates and the market shares of large and small banks.</td><td>Model of dominant big banks and a competitive fringe with entry and exit, calibrated to US commercial banks. Raises the requirement from 4% to 8.5%.</td><td>The industry becomes more concentrated. In the published version long-run bank lending falls 9% and the number of small banks 15%, but total credit and output barely move because non-banks fill the gap. (Numbers from the authors’ final pre-print; they differ from the 2019 version.)</td><td>Theory, calibrated to the US. No cross-country evidence.</td></tr>
+<tr><td>Gudgin, Coutts and Lu (2026), <a href="https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/cbr-wp555.pdf">Demand-led Stagnation: Reinterpreting the UK Productivity Puzzle</a>, Centre for Business Research Working Paper 555</td><td>Medium</td><td>Yes, argued</td><td>Not tested</td><td>Whether the UK productivity slowdown after 2008 is demand-led.</td><td>Output–productivity elasticities across sectors and G7 countries; simulations in the authors’ macro model holding mortgage lending at its pre-crisis path.</td><td>Slow demand growth since 2008, “occasioned by a squeeze on private credit accompanied by fiscal austerity”, led to slow productivity growth. The fall in mortgage lending accounts for just under half of the slowdown in consumer spending growth. Cites Goodspeed as according with their view.</td><td>Narrates mortgage and capital regulation but does not test it. Focus is mortgages, not company lending; part of its story is austerity. Finds the UK slowdown no greater than in other G7 countries.</td></tr>
+<tr><td>Goodspeed (2026), <a href="https://iea.org.uk/publications/great-stagnation-briefing-1-the-never-ending-credit-crunch/">The Never-Ending Credit Crunch</a>, IEA, The Great Stagnation: Briefing 1</td><td>Low</td><td>Yes, argued</td><td>No, argued</td><td>No formal test. Argues that post-2009 bank regulation, not austerity or supply-side constraints, explains why UK GDP per head left its trend while the US returned to its own.</td><td>UK and US time-series charts of real GDP per head against trend and of real credit to the private sector and to business. No regressions.</td><td>UK real business credit is “still 15 per cent below its level in early 2008”; the US regained its 2008 level by mid-2013. On structure: fewer than 300 UK banks for about 29 million households, against about 5,000 US banks for about 134 million. One sentence says European economies with “fewer but on average larger banks experienced similar outcomes”.</td><td>No cross-country test and no concentration ratio; no European country is named. A footnote cites “preliminary econometric analysis exploiting cross-country variation” without results, sample or specification.</td></tr>
+<tr><td>Farah, van Steenis and others, Oliver Wyman for the European Banking Federation (2026), <a href="https://www.ebf.eu/wp-content/uploads/2026/06/Report-on-European-Competitiveness.pdf">European bank competitiveness: Enabling banks to play a greater role financing European growth</a></td><td>Low</td><td>Yes, argued</td><td>Not addressed</td><td>No empirical test. Argues that EU capital add-ons and regulatory complexity limit banks’ capacity to finance investment.</td><td>Scenario arithmetic on ECB, EBA and EIB aggregates.</td><td>“Under current constraints, banks would need €150 billion CET1 capital to fund 20% of Europe’s additional private investment needs.”</td><td>Commissioned by the banking federation. Forward-looking; assumes released capital becomes lending at a fixed ratio. No evidence that capital rules reduced lending or growth since 2008; nothing on the UK or concentration.</td></tr>
+<tr><td>Ben Naceur, Pépy and Roulet (2017), <a href="https://www.imf.org/en/Publications/WP/Issues/2017/11/15/Basel-III-and-Bank-Lending-Evidence-from-the-United-States-and-Europe-45345">Basel III and Bank-Lending: Evidence from the United States and Europe</a>, IMF Working Paper 17/245</td><td>Medium</td><td>Partly: Europe yes, US no</td><td>Not tested</td><td>Whether capital ratios and liquidity indicators affect lending growth, separately for US and European commercial banks.</td><td>Annual panel of 1,058 commercial banks (789 US, 269 European), 2008–15, with bank fixed effects.</td><td>Capital ratios have “significant, negative impacts” on retail-and-other lending growth at large European banks. For US banks, capital ratios and lending growth are positively associated.</td><td>A panel association, not a quasi-experiment. No concentration measure and no aggregate effect.</td></tr>
+<tr><td>Langfield and Pagano (2016), <a href="https://doi.org/10.1093/epolic/eiv019">Bank bias in Europe: effects on systemic risk and growth</a>, Economic Policy 31(85): 51–106</td><td>High</td><td>Not tested</td><td>Not tested</td><td>Whether a more bank-based financial structure goes with more systemic risk and lower growth.</td><td>Growth: 45 countries, 1988–2011, five-year averages with country fixed effects and instruments. Systemic risk: 517 listed banks in 20 countries.</td><td>A larger banking system relative to equity and bond markets “is associated with more systemic risk and lower economic growth, particularly during housing market crises”.</td><td>Not about post-2009 regulation; the sample ends in 2011. A rival explanation: bank dependence itself, with the crash effect specific to housing.</td></tr>
+<tr><td>Basel Committee on Banking Supervision (2022), <a href="https://www.bis.org/bcbs/publ/d544.htm">Evaluation of the impact and efficacy of the Basel III reforms</a>, December 2022</td><td>High</td><td>Little</td><td>No aggregate shortfall found</td><td>Whether the Basel III reforms raised bank resilience, and whether they had side effects on lending and the cost of capital.</td><td>Supervisory data for 377 banks in 26 jurisdictions, mostly 2011–19. Panel regressions relating outcomes to each bank’s initial shortfall against the new ratios.</td><td>“No robust evidence and only some indication that banks with lower initial CET1 ratios and LCRs had lower loan growth than their peers”, and “no indication that the reforms impaired the aggregate supply of credit to the economy”.</td><td>Compares banks by their initial ratios. Does not split countries by banking structure or concentration, and does not test growth.</td></tr>
+<tr><td>Financial Stability Board (2019), <a href="https://www.fsb.org/2019/11/evaluation-of-the-effects-of-financial-regulatory-reforms-on-small-and-medium-sized-enterprise-sme-financing-final-report/">Evaluation of the effects of financial regulatory reforms on small and medium-sized enterprise (SME) financing</a>, November 2019</td><td>High</td><td>Little, and temporary</td><td>Not tested</td><td>Whether the post-crisis reforms, chiefly the initial Basel III capital and liquidity rules, reduced or tightened SME financing.</td><td>Member questionnaire and literature review, plus difference-in-differences on bank and firm data in ten jurisdictions comparing the least-capitalised banks with others.</td><td>“Does not identify material and persistent negative effects on SME financing in general, although there is some differentiation across jurisdictions”. Some evidence of a temporary slowdown at the least-capitalised banks.</td><td>SME credit only. Lists “the average size and concentration of banks” as a limit on comparing jurisdictions but does not test it.</td></tr>
+<tr><td>Committee on the Global Financial System (2018), <a href="https://www.bis.org/publ/cgfs60.htm">Structural changes in banking after the crisis</a>, CGFS Papers No 60</td><td>Medium</td><td>No clear evidence</td><td>Not tested</td><td>No causal test. Documents how bank business models, performance and market structure changed in the decade after the crisis.</td><td>Country-level data from national sources for 21 countries, 2000–16, with bank-level samples and surveys. Descriptive.</td><td>“There does not appear to be clear evidence of a systemic retrenchment from core credit provision.”</td><td>Descriptive. Reports concentration by country but does not relate it to lending, growth or the reforms.</td></tr>
+<tr><td>Berg, Boivin and Geeroms (2025), <a href="https://www.bruegel.org/working-paper/quickly-fading-memory-why-and-when-bank-capital-important">The quickly fading memory of why and when bank capital is important</a>, Bruegel Working Paper 04/2025</td><td>Low</td><td>No</td><td>Not addressed</td><td>No formal test. Assesses the argument that full Basel III implementation would restrict EU lending and growth.</td><td>Review of existing studies, plus descriptive charts from the ECB Bank Lending Survey and SAFE survey.</td><td>“There is no credit crunch in the euro area at present and … capital requirements are not the primary constraint on credit provision.”</td><td>No econometric test. Evidence is for the euro area in 2024–25, not the UK or 2008–19. Compares jurisdictions by regulatory stringency, not banking structure.</td></tr>
+</table>
+
+On the first question, the bank-level studies find that banks facing higher capital
+requirements lent less, including studies of Basel III itself in Italy and Spain. The official
+evaluations find little effect on bank credit overall.
+On the second, six works test it. Two find that non-bank lenders made up the difference (Korea,
+and a model of the United States). Two find other lenders made up part of it (Italy, Germany).
+Two find that the firms affected were left with less credit or invested less (Europe, Spain).
+No public study relates a country's pre-crisis banking structure to its post-crisis outcome on
+either question.
+
+# Conclusion
+
+- **Banks.** Higher capital requirements are associated with less lending by the banks they
+  constrained. The strongest bank-level study finds this, and so does part of the Basel
+  Committee's own annex.
+- **Total credit.** Whether credit from all lenders fell is not clear. The few studies that test
+  it disagree on whether other lenders made up the difference.
+- **Concentration and productivity.** The affected share is not associated with the size of the
+  productivity slowdown after 2007.
+- **Concentration and credit.** A higher affected share is associated with a larger slowdown in
+  bank credit, but the association weakens without Greece and Spain and is absent once credit
+  growth before 2008 is taken into account.
+- **Limits.** Nineteen countries can detect only a strong relationship, the affected share is a
+  rough measure, and the windows leave out 2008 to 2012.
+
+# Appendix
+
+## UK: OECD vs ONS
+
+The ONS changed how it measures hours worked in the `r format(as.Date(ons$released[1]), "%e %B %Y")`
+release (output is unchanged). The OECD series used above still reflects the earlier hours
+estimates. ONS series LZVB starts in `r min(ons$year)`.
+
+Average annual growth, `r min(ons$year)`–`r base_year`: OECD `r sprintf("%.1f", cagr("OECD", min(ons$year), base_year))`%,
+ONS revised `r sprintf("%.1f", cagr("ONS revised", min(ons$year), base_year))`%.
+`r base_year`–`r uk_last`: OECD `r sprintf("%.1f", cagr("OECD", base_year, uk_last))`%,
+ONS revised `r sprintf("%.1f", cagr("ONS revised", base_year, uk_last))`%.
+
+```{r ukplot, fig.height=4.8}
+uk_ends <- uk |> filter(year == uk_last)
+ggplot(uk, aes(year, index, group = series)) +
+  geom_hline(yintercept = 100, colour = ink, linewidth = 0.4) +
+  geom_line(aes(linetype = series), colour = "#A3223F", linewidth = 0.9, show.legend = FALSE) +
+  geom_text(data = uk_ends, aes(x = year + 0.5, label = series),
+            hjust = 0, size = 3.4, colour = ink) +
+  scale_linetype_manual(values = c("OECD" = "solid", "ONS revised" = "22")) +
+  scale_x_continuous(breaks = seq(1995, uk_last, 5), expand = c(0, 0)) +
+  coord_cartesian(xlim = c(min(uk$year), uk_last), clip = "off") +
+  labs(title = "The revised ONS series shows a much smaller UK slowdown",
+       subtitle = paste0("UK output per hour worked, ", base_year, " = 100"),
+       x = NULL, y = NULL) +
+  theme_vat()
+```
+
+## Real credit growth before and after
+
+These are the inputs to the credit figures and regressions in the Credit section.
+Mean annual growth in real credit, %. Before is end-1995 to end-2007. After runs from the
+quarter-end on or before the country's Basel III date to end-2019.
+
+```{r credittable}
+credit_table <- function(d, post_b, post_t, label) {
+  v <- c(d$bank_pre, d[[post_b]], d$total_pre, d[[post_t]]); rng <- range(v)
+  shade <- function(x) sprintf(' style="background: rgba(51,102,153,%.2f)"',
+                               0.65 * (x - rng[1]) / diff(rng))
+  cell <- function(x, attr = "") paste0("<td", attr, ">", x, "</td>")
+  rows <- paste0(
+    "<tr>", cell(d$country, ' class="l"'),
+    cell(sprintf("%.2f", d$bank_pre), shade(d$bank_pre)),
+    cell(sprintf("%.2f", d[[post_b]]), shade(d[[post_b]])),
+    cell(sprintf("%+.2f", d[[post_b]] - d$bank_pre)),
+    cell(sprintf("%.2f", d$total_pre), shade(d$total_pre)),
+    cell(sprintf("%.2f", d[[post_t]]), shade(d[[post_t]])),
+    cell(sprintf("%+.2f", d[[post_t]] - d$total_pre)), "</tr>", collapse = "\n")
+  knitr::asis_output(paste0(
+    '<table class="growth credit"><tr><th rowspan="2">Country</th>',
+    '<th colspan="3" class="c">Credit from banks</th>',
+    '<th colspan="3" class="c">Credit from all lenders</th></tr>\n',
+    "<tr><th>Before</th><th>", label, "</th><th>Change (pp)</th>",
+    "<th>Before</th><th>", label, "</th><th>Change (pp)</th></tr>\n", rows, "</table>"))
+}
+credit_table(cg, "bank_own", "total_own", "After")
+```
+
+The same with a shared after-window, end-2012 to end-2019:
+
+```{r credittable2}
+credit_table(cg, "bank_shr", "total_shr", "2013–19")
+```
+
+Japan is the exception to the boom: its real credit fell from 1995 to 2007. The two after-windows
+give nearly the same figures.
+
+## Credit to firms, investment and output per hour
+
+```{r chain}
+# Three steps side by side for six countries: real credit to firms, investment excluding
+# housing, output per hour. Mean annual growth (log points per year) in the same three windows.
+ch <- tibble::tribble(~code, ~iso2, ~name,
+  "USA", "US", "United States", "GBR", "GB", "United Kingdom", "FRA", "FR", "France",
+  "DEU", "DE", "Germany",       "ITA", "IT", "Italy",          "ESP", "ES", "Spain")
+# BIS total credit: credit to non-financial corporations (N) from all sectors (A).
+url_firm <- paste0("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.",
+                   paste(ch$iso2, collapse = "+"),
+                   ".N.A.M.XDC.A?startPeriod=1995&endPeriod=2019&format=csv")
+firm_raw <- cached(url_firm, "data/bis_credit_firms.csv")
+stopifnot(all(firm_raw$TC_BORROWERS == "N"), all(firm_raw$TC_LENDERS == "A"),
+          all(firm_raw$VALUATION == "M"), all(firm_raw$TC_ADJUST == "A"))
+firm <- firm_raw |> transmute(iso2 = BORROWERS_CTY, q = TIME_PERIOD, v = OBS_VALUE) |>
+  inner_join(cpi, by = c("iso2", "q")) |> mutate(r = v / p)
+# OECD Economic Outlook: gross fixed capital formation, volume, total (ITV) and housing (IHV).
+url_inv <- paste0("https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/",
+                  paste(ch$code, collapse = "+"),
+                  ".ITV+IHV.A?startPeriod=1995&endPeriod=2019&format=csvfile")
+inv_raw <- cached(url_inv, "data/oecd_investment.csv")
+stopifnot(all(inv_raw$PRICE_BASE == "L"))
+inv <- inv_raw |> select(code = REF_AREA, year = TIME_PERIOD, MEASURE, OBS_VALUE) |>
+  pivot_wider(names_from = MEASURE, values_from = OBS_VALUE) |> mutate(v = ITV - IHV)
+stopifnot(nrow(firm) == nrow(ch) * 100, nrow(inv) == nrow(ch) * 25, !anyNA(inv$v), all(inv$v > 0))
+
+win <- list(c(1995, 2007), c(2007, 2013), c(2013, 2019))
+gr <- function(v, t, w) 100 * log(v[t == w[2]] / v[t == w[1]]) / (w[2] - w[1])
+chain <- bind_rows(lapply(seq_len(nrow(ch)), function(i) {
+  f <- firm[firm$iso2 == ch$iso2[i] & substr(firm$q, 6, 7) == "Q4", ]
+  n <- inv[inv$code == ch$code[i], ]; o <- prod[prod$code == ch$code[i], ]
+  data.frame(country = ch$name[i],
+             measure = rep(c("firm_credit", "investment", "output_per_hour"), each = 3),
+             window = rep(sapply(win, paste, collapse = "-"), 3),
+             value = c(sapply(win, function(w) gr(f$r, as.integer(substr(f$q, 1, 4)), w)),
+                       sapply(win, function(w) gr(n$v, n$year, w)),
+                       sapply(win, function(w) gr(o$level, o$year, w))))
+}))
+stopifnot(nrow(chain) == nrow(ch) * 9, !anyNA(chain$value))
+write.csv(chain |> mutate(pulled = as.character(Sys.Date())), "data/credit_investment_output.csv",
+          row.names = FALSE)
+cv <- function(country, measure, k) chain$value[chain$country == country & chain$measure == measure][k]
+knitr::asis_output(paste0(
+  '<table class="growth credit wide9"><tr><th rowspan="2">Country</th>',
+  '<th colspan="3" class="c">Real credit to firms</th>',
+  '<th colspan="3" class="c">Investment excluding housing</th>',
+  '<th colspan="3" class="c">Output per hour</th></tr>\n<tr>',
+  strrep("<th>1995–2007</th><th>2007–13</th><th>2013–19</th>", 3), "</tr>\n",
+  paste0(sapply(ch$name, function(n) paste0('<tr><td class="l">', n, "</td>",
+    paste0("<td>", f1(chain$value[chain$country == n]), "</td>", collapse = ""), "</tr>")),
+    collapse = "\n"),
+  "</table>"))
+```
+
+Mean annual growth, %. Credit to firms is credit to non-financial corporations from all lenders
+(BIS), deflated by consumer prices, between year-ends. Investment is gross fixed capital formation
+less housing, in volume terms (OECD Economic Outlook); it includes government investment, and
+subtracting one volume series from another is approximate. Output per hour is the OECD series
+above.
+
+- **2013 to 2019.** Real credit to firms grew `r f1(cv("United States", "firm_credit", 3))`% a
+  year in the United States, `r f1(cv("France", "firm_credit", 3))`% in France,
+  `r f1(cv("Germany", "firm_credit", 3))`% in Germany,
+  `r f1(cv("United Kingdom", "firm_credit", 3))`% in the United Kingdom,
+  `r f1(cv("Italy", "firm_credit", 3))`% in Italy and `r f1(cv("Spain", "firm_credit", 3))`% in
+  Spain. Investment grew between `r f1(min(chain$value[chain$measure == "investment" & chain$window == "2013-2019"]))`%
+  and `r f1(max(chain$value[chain$measure == "investment" & chain$window == "2013-2019"]))`% a year
+  in all six.
+- **2007 to 2013.** Investment fell `r f1(-cv("Italy", "investment", 2))`% a year in Italy and
+  `r f1(-cv("Spain", "investment", 2))`% in Spain, and changed by
+  `r f1(cv("United States", "investment", 2))`% in the United States,
+  `r f1(cv("United Kingdom", "investment", 2))`% in the United Kingdom,
+  `r f1(cv("France", "investment", 2))`% in France and `r f1(cv("Germany", "investment", 2))`% in
+  Germany. This window ends before the Basel III date.
+
+# Notes
+
+Source: OECD Productivity Database (`DSD_PDB@DF_PDB`) and ONS series LZVB (output per hour
+worked, whole economy), both downloaded at knit time.
+The OECD series starts after `r start_year` for
+`r paste0(late$country, " (", late$y, ")", collapse = ", ")`.
+EU-all is total GDP divided by total hours worked across the `r length(eu)` EU members shown;
+EU-4 is the same for Germany, France, Italy and Spain. Both exclude the United Kingdom and
+Switzerland and start in `r eu_from`, the first year all members have data. EU members are
+listed in order of `r last_year` GDP.
+Annual growth rates are serially correlated, so the p-values are indicative only.
+Concentration and credit sources, definitions, Basel III dates and checks are in `build/data_log.md`;
+the values are in `build/data/concentration.csv`, `build/data/concentration_added.csv`,
+`build/data/credit_growth.csv` and `build/data/credit_investment_output.csv`.

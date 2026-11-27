@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,graphicx,float,placeins,array}
+\usepackage{newtxtext,newtxmath,setspace,microtype,natbib,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black,
+ pdftitle={Did Basel III Reduce Total Credit?},pdfauthor={Independent research paper}}
+\setstretch{1.30}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\notes}[1]{\vspace{5pt}\begin{minipage}{\linewidth}\footnotesize\setstretch{1.08}\textit{Notes:} #1\end{minipage}}
+\title{\textbf{Did Basel III Reduce Total Credit?}\\[8pt]
+\large Bank Lending, Borrower Substitution,\\and the Evidence on Net Credit Supply}
+\author{Independent research paper}
+\date{27 November 2026}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\maketitle\thispagestyle{empty}
+\begin{abstract}\noindent
+Did Basel III reduce credit to the real economy, or did other lenders replace the lending lost at affected banks? This paper evaluates the evidence around that question, distinguishing bank-level adjustment, borrowers' borrowing across lenders, and economy-wide credit. Direct studies of Basel III implementation in Italy and Spain find that switching banks did not eliminate credit losses for exposed firms. German evidence around the 2011 European Banking Authority exercise finds incomplete replacement even when reporting nonbank lenders are included. Other evidence establishes successful switching in favourable conditions and substantial migration outside regulated banks. Reconstructing published model tables gives replacement of approximately 91\% in a Korean calibration and 94\% in a US calibration, with total credit respectively 1.12\% and 0.27\% below the model counterfactual. These are model implications, not empirical estimates of the global reform effect. Broad official evaluations and some national studies find limited or non-robust adverse effects, but generally do not identify an all-source aggregate counterfactual. The evidence therefore rejects universal full substitution within measured credit perimeters and supports net credit costs for particular borrowers and episodes. On balance, it favours a negative transition effect, most clearly for exposed European firms. It does not establish the sign or magnitude of Basel III's worldwide effect on total credit. Gropp et al.\ and the Basel Committee inform different parts of this assessment; neither supplies the aggregate answer alone.
+\end{abstract}
+\vspace{4mm}
+\noindent\textbf{JEL:} E51, G21, G28.\\
+\textbf{Keywords:} Basel III; total credit; capital requirements; nonbank lending; credit substitution.
+\vfill
+\noindent\footnotesize Independent research synthesis, not an NBER publication. This paper audits public source documents and reconstructs published arithmetic. It does not replicate confidential microdata regressions or estimate a new aggregate treatment effect. Prepared with AI research and drafting assistance. Source versions, numerical inputs and executable calculations accompany the paper.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section{Introduction}
+
+A bank can lend less without its customers borrowing less. Customers can move to another bank, obtain a loan from a nonbank institution, or issue debt securities. Conversely, nonbank credit can expand while the firms that lose bank credit remain constrained. These possibilities make the substitution question decisive for assessing whether Basel III hurt lending. A fall in affected banks' lending is evidence about one transmission mechanism. The relevant final quantity is credit reaching nonfinancial borrowers after replacement, relative to what those borrowers would have received without the reform.
+
+The evidence supports a qualified affirmative answer at the borrower level: tighter requirements caused credit losses in identifiable settings, and replacement was incomplete for some exposed firms. That conclusion extends beyond a comparison of lending at treated and untreated banks. Studies of the Italian and Spanish Basel III transition follow firms across banks \citep{galardo2022,anguren2025}; German evidence surrounding the EBA exercise includes reporting nonbank institutions \citep{bednarek2025}. But these results do not establish a negative worldwide aggregate effect. Losses at exposed firms may coexist with gains elsewhere, and the evolution of total credit is difficult to separate from recovery, monetary policy, other regulation and changing demand.
+
+There is also serious evidence on the other side. In the earlier Spanish provisioning experiments of \citet{jimenez2017}, borrowers sometimes replaced lost bank credit within a few quarters. \citet{irani2021} document a shift towards nonbank ownership of US syndicated loans linked to capital regulation. The \citet{fsb2019} multi-country SME evaluation finds no general pattern of material, persistent harm, while allowing temporary and jurisdiction-specific effects. \citet{gambacorta2018} associate stronger capital with lower funding costs and faster lending growth, although this is distinct from identifying a tighter regulatory requirement. Quantitative models can also reconcile substantial bank contractions with small total-credit changes. These findings constrain the interpretation of adverse bank-level estimates and motivate the paper's separation of capital positions, regulatory shocks and replacement across lenders.
+
+The question is therefore not well posed as a contest between one negative paper and one reassuring report. \citet{gropp2019} establish a relatively persuasive connection between an abrupt capital exercise, reduced lending and adverse outcomes at dependent firms. \citet{bcbs2022} examine a broader reform and find sensitive lending results. Neither directly measures worldwide credit from all lenders. Their disagreement is most useful as an example of how treatment, outcome and research design change the inference, rather than as a referendum on Basel III.
+
+This paper contributes an outcome-based synthesis. First, it distinguishes total bank borrowing from borrowing across all financial intermediaries and markets. A variable called ``total lending'' in a bank regression is not total credit to the economy. Second, it separates empirical evidence of lender migration from evidence that the same borrowers were fully compensated. Third, it reconstructs the replacement arithmetic in two influential models. Using the published levels in \citet{lee2024}, bank lending falls by 20.57\%, but total bank-plus-shadow credit falls by 1.12\%; approximately 90.5\% of the bank decline is replaced. In the benchmark long-run experiment of \citet{corbae2021}, the corresponding figures are 8.90\%, 0.27\%, and 94.3\%. Neither calculation is a new causal estimate. Both demonstrate how misleading it would be to use the bank contraction as the aggregate credit loss.
+
+The synthesis gives different answers to three precise propositions. The proposition that replacement always eliminated credit losses is inconsistent with the borrower evidence. The proposition that large affected-bank contractions generally translated one-for-one into aggregate losses is inconsistent with evidence of substantial substitution. The proposition that Basel III lowered worldwide total credit, by a particular amount or over the full cycle, remains unresolved. This is not a claim that adverse effects must be permanent or large before they count: a temporary net shortfall is a lending cost. It is a distinction between establishing such costs in particular settings and estimating their weighted aggregate incidence.
+
+The review is targeted rather than exhaustive. It prioritises studies that identify regulatory variation and observe replacement or net borrower outcomes, alongside broad evaluations and prominent quantitative models. Earlier capital and provisioning experiments are included as evidence about mechanisms, explicitly distinguished from Basel III. Conclusions concern the reforms and horizons actually studied, predominantly the initial implementation and related capital measures. They do not establish the effects of every subsequent revision to the Basel framework.
+
+\section{What would it mean for Basel III to hurt lending?}
+\subsection{The counterfactual and the perimeter}
+
+Let $C_{ih}(r)$ denote credit available to nonfinancial borrower $i$ at horizon $h$ under policy regime $r$, where $r=1$ includes the reform and $r=0$ excludes it. A net quantity effect is
+\begin{equation}
+\tau_h=\sum_i\left[C_{ih}(1)-C_{ih}(0)\right].
+\label{eq:target}
+\end{equation}
+Both regimes should be defined with a consistent borrower universe, price basis and credit instrument perimeter. A negative $\tau_h$ means less credit than in the counterfactual, including when observed lending is growing. A decline in observed credit is neither necessary nor sufficient for a negative causal effect.
+
+For funded credit, a useful decomposition is $C=B+N+S$: bank loans, nonbank loans and debt securities held by final creditors. Instruments must be mutually exclusive. If a bank lends to a fund which lends to a company, counting both claims as credit to the nonfinancial economy double-counts intermediation. If a bank sells an existing company loan to a fund, ownership changes but the company's debt need not. Securitisation similarly requires a consistent look-through convention. These distinctions matter when evidence on loan holdings is used to infer an effect on new financing.
+
+Credit commitments require a separate measure. Undrawn facilities provide valuable insurance but are not outstanding funded borrowing. Several studies combine on- and off-balance-sheet exposures; their outcomes are informative about credit availability but cannot be added mechanically to a national debt stock. Equity issuance and retained earnings can replace debt finance economically, but they are not credit. A firm maintaining investment by issuing equity can experience a negative credit effect without an investment loss.
+
+The appropriate policy comparison is also substantive. An estimate of increasing a required capital ratio, an association with a bank's realised capital ratio, and an estimate of releasing a buffer are different objects. Basel III is a set of internationally agreed standards implemented through national rules, including capital, leverage and liquidity requirements. The EBA's emergency capital exercise is related evidence, not an exact treatment-equivalent implementation of that entire package. Conclusions should travel from one intervention to another only with an argument about binding constraints, timing and the economic environment.
+
+\subsection{Replacement is an amount, not a growth rate}
+
+Suppose affected-bank credit is lower by $L_h>0$ relative to its no-reform level. Let $R_h$ be the reform-induced increase in other credit to the same borrowers. Their net credit change is
+\begin{equation}
+\Delta C_h=-L_h+R_h=-(1-\rho_h)L_h,
+\qquad \rho_h=R_h/L_h.
+\label{eq:replace}
+\end{equation}
+Full quantity replacement requires $\rho_h=1$; partial replacement has $0<\rho_h<1$. Both components must be measured relative to the counterfactual. An observed rise in nonbank lending need not all be caused by regulation, and a relative improvement at other lenders need not be an absolute increase.
+
+Percentage changes alone are insufficient. A 20\% decline in a bank sector lending 100 and a 20\% increase in a nonbank sector lending 25 leave total credit down 15, or 12\%. Similarly, if a regression estimates a within-firm substitution elasticity $\eta=-d\log N/d\log B$, its local currency replacement rate is
+\begin{equation}
+\rho \simeq \eta\frac{N}{B}.
+\label{eq:elasticity}
+\end{equation}
+An elasticity above one does not automatically establish full replacement. The initial lender shares matter. For example, an elasticity of 1.3 would imply a break-even nonbank-to-bank ratio of approximately 0.769 under this local calculation. This is an accounting illustration, not an estimate of a universal replacement rate.
+
+Full replacement for a set of exposed borrowers is also distinct from a zero aggregate effect. Other lenders might redirect credit from previously unexposed firms, or finance firms that were previously excluded. If replacement is financed by withdrawing credit elsewhere, the directly exposed borrowers can be protected while the aggregate effect remains negative. Conversely, losses at exposed firms may coexist with sufficient additional credit to other firms to preserve the aggregate quantity. A borrower study and a system-wide study answer complementary questions.
+
+\subsection{Why relative bank effects do not aggregate automatically}
+
+Let $t_h$ and $u_h$ be proportional reform effects on lending at treated and comparison banks, and let $s$ be the treated group's counterfactual credit share. A difference-in-differences design identifies $D_h=t_h-u_h$ under its assumptions. To first order, the bank-sector effect is
+\begin{equation}
+A_h=st_h+(1-s)u_h=sD_h+u_h.
+\label{eq:did}
+\end{equation}
+The differential $D_h$ does not determine $A_h$ because the response of the comparison group is unknown. Expansion by comparison banks can reflect substitution. A common contraction caused by regulation can be absorbed by time effects. Adding nonbank credit introduces a further term. A relative estimate therefore cannot be converted into an aggregate loss merely by multiplying by the treated share.
+
+This problem is not unique to studies finding adverse effects. A null differential also fails to exclude a common negative or positive effect. Nor does statistical insignificance establish equivalence. Evidence that an effect is negligible requires confidence intervals sufficiently narrow to exclude an economically relevant loss, with the outcome and horizon specified in advance.
+
+\section{What the bank-level literature establishes}
+
+Before considering replacement, there must be a bank supply response to replace. That response is not uniform. A higher required ratio can be met by accumulating capital, using an existing buffer, changing asset risk, reducing credit, or changing funding. Stronger capitalisation can also reduce financing costs. The evidence for negative, null and positive lending responses should be assessed according to the policy variation being studied, rather than sorted by the sign of a coefficient alone.
+
+\subsection{Negative effects under binding adjustment}
+
+\citet{gropp2019} study the 2011 EBA exercise, which required selected banks to attain a 9\% Core Tier 1 ratio by June 2012, including a sovereign-exposure buffer. National size-based coverage rules generate useful variation for matched comparisons. The design is not random assignment or a single clean regression discontinuity. The public working-paper version reports a syndicated-lending differential of $-0.17$ in its richest reported specification, alongside adjustment through risk-weighted assets and weaker fixed-asset growth at dependent firms. The coefficient is approximately 17 log points across pre- and post-exercise windows; it is not a 17\% annual decline in all credit. It corresponds to approximately $-15.6\%$ under a simple multiplicative conversion, subject to the usual limits of interpreting an average log coefficient.\footnote{Numerical statements use SAFE Working Paper 156, Table XI, column 5, and Table XIII. The journal publication is the bibliographic reference; identical numerical tables in the final journal version are not assumed. The source file's local name, \texttt{gropp2018.pdf}, is not a verified revision date.}
+
+The bank-level identification is more persuasive than an unconditional correlation between capital and lending, but its external validity is specific: a short-deadline exercise during the European crisis. Moreover, reduced investment is corroborating evidence of a financing constraint, not a direct measure of all-source borrowing. The stronger test for the present question is whether firms still lose credit after their other lenders are included.
+
+Direct Basel III studies supply that next step. \citet{galardo2022} and \citet{anguren2025} find adverse lending effects during implementation in Italy and Spain, respectively. Their borrower results are discussed below. The importance of these studies is that adverse evidence is not confined to the emergency EBA exercise. Nevertheless, pre-existing lender relationships and capital positions can correlate with borrower risk and post-crisis adjustment; regulatory variation and fixed effects reduce, rather than eliminate by definition, those concerns.
+
+\subsection{Null and positive results are economically meaningful}
+
+\citet{sibande2024} examine South Africa's four largest banks with monthly balance-sheet regressions and local projections. They find little evidence that higher Basel III capital requirements reduced lending. This is direct evidence from implementation and a useful counterweight to treating every increase as a binding loan constraint. A small number of banks and aggregate balance-sheet outcomes, however, make separating credit demand and supply harder than in matched borrower--lender comparisons.
+
+Using UK bank-specific supervisory requirements, \citet{raja2022} find adjustment in capital ratios without a statistically significant overall loan contraction in the full sample. The data end in 2013, so this is evidence on adjustment mechanisms rather than an evaluation of the completed Basel III transition. A bank can use buffers and alter risk composition without reducing its total lending. A null total-bank result can also conceal movements between borrower categories or periods; Raja finds a negative lending response in the pre-crisis subsample.
+
+The positive-capital literature provides an additional mechanism. \citet{gambacorta2018} associate a one-percentage-point higher equity-to-assets ratio with lower debt funding costs and about 0.6 percentage points faster annual lending growth. \citet{bennaceur2017} report favourable capital--lending relationships for US banks alongside adverse relationships for large European banks in some loan categories. These findings make it implausible to assume that capital is always a drag on lending. They do not, however, identify the same intervention as an externally imposed increase in a minimum requirement. Profitability, borrower demand and management quality can jointly improve bank capital and lending; building capital through retained earnings differs from meeting an urgent shortfall.
+
+There is consequently no need to suppress positive results to preserve the negative evidence, or vice versa. An adverse transition response and a favourable relationship between strong balance sheets and subsequent lending can both be true. The empirical task is to establish how much capital accumulation, buffer use, portfolio adjustment and funding-cost relief occurred under the actual reform, then follow any lending displacement to the borrower.
+
+\section{Did other lenders make borrowers whole?}
+
+The most relevant evidence moves the unit of observation from the affected bank to the borrower and expands the lender perimeter. Table~\ref{tab:borrowers} distinguishes studies that observe total bank borrowing, those including nonbanks, and those identifying migration without establishing full replacement. No pooled effect is computed: treatment intensity, units, horizons and credit coverage differ too much for a meaningful average of reported coefficients.
+
+\begin{table}[p]
+\centering\small\setstretch{1.08}
+\caption{Evidence on replacement: what is actually observed?}\label{tab:borrowers}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}YYY@{}}
+\toprule
+Study and intervention & Credit perimeter & Finding relevant to substitution & Limit of the net-credit inference\\
+\midrule
+Galardo--Vacca (2022); Italian Basel III & Firms' borrowing across banks & Exposed firms have lower credit growth, higher rates and lower investment & Nonbank and securities replacement not comprehensively measured\\[5pt]
+Anguren--Jim\'enez--Peydr\'o (2025 WP); Spanish Basel III & Total bank credit per firm & Exposed firms cannot eliminate the bank-level loss by switching & Bank perimeter; tightening and SME capital relief are distinct treatments\\[5pt]
+Bednarek et al.\ (2025); EBA exercise in Germany & Bank and reporting nonbank exposures per firm & Nonbanks expand relative to EBA banks; more exposed firms still lose credit growth & Reporting thresholds and institutional coverage; not every external funding source\\[5pt]
+Jim\'enez et al.\ (2017); Spanish dynamic provisioning & Committed bank credit per firm & In good times, no discernible contraction after three quarters; weaker substitution in bad times & Earlier buffer policy, not Basel III; commitments rather than funded debt alone\\[5pt]
+Aiyar et al.\ (2014); UK supervisory requirements & Regulated banks and foreign branches & Branch lending offsets about one third of the regulated-bank response & Earlier policy; measured channel is not all nonbank and market finance\\[5pt]
+Lee et al.\ (2024); Korean Basel III & Firm--lender accounts, including securities and off-balance-sheet credit & Bank contraction and shadow expansion; strong substitution evidence & Selected corporate sample; aggregate causal quantities require the model\\[5pt]
+Irani et al.\ (2021); US capital regulation & Syndicated loan holdings & Nonbanks enter loans that banks reduce or leave & Ownership migration does not itself measure new total borrower credit\\[5pt]
+Roberts et al.\ (2023); US liquidity rule & Bank lending shares & Activity migrates to exempt banks & A lending-to-assets ratio is not an all-source credit level\\
+\bottomrule
+\end{tabularx}
+\notes{This is a targeted comparison of identification and outcome coverage, not a ranking based on statistical significance. Earlier policy experiments are explicitly distinguished from Basel III. Working-paper versions are identified where used.}
+\end{table}
+
+\subsection{Incomplete replacement in direct implementation studies}
+
+In Italy, \citet{galardo2022} link bank--firm lending to balance sheets and examine the implementation of higher risk-based requirements from 2014. Their firm-level specification measures credit growth across banks, financing costs and investment. Greater pre-reform dependence on constrained banks predicts worse subsequent outcomes. For a firm fully dependent on those banks, the reported annual lending-growth differential is nearly one percentage point over 2014--18, and investment is approximately 5\% lower. These are exposure comparisons, not average effects on every Italian firm.
+
+This result is directly relevant to substitution: changing banks did not remove the measured loss. The accompanying interest-rate and investment results strengthen the interpretation of an adverse financing shock. Yet total bank credit remains narrower than all-source credit. A firm might partly replace bank debt with other instruments, and the study cannot supply a comprehensive national replacement ratio. Its identification also requires that more exposed and less exposed firms would otherwise have followed comparable conditional paths.
+
+In Spain, \citet{anguren2025} jointly study Basel III tightening and the SME supporting factor, which reduces capital requirements on eligible exposures. The January 2025 public working paper reports that an interquartile increase in exposure to banks more affected by tightening is associated with about 1.5\% less total bank credit at the firm level. Exposure to capital relief produces an increase, reported as approximately 4.0\% for its corresponding interquartile comparison.\footnote{The numerical source is Banco de Espa\~na Working Paper 2508, section 3.2 and Table 5. The research also appeared in the \textit{Journal of Financial Stability} in 2024. The public working-paper version, rather than an assumed identical journal table, is the source audited here.}
+
+The opposite signs are informative about regulatory constraints, but the positive effect of a relaxation is not evidence that tightening increased credit. The relevant aggregate within the study is borrowing across banks by the same firm. Borrowers could not fully neutralise the tightening through bank switching. The paper's evidence on default and survival corroborates economic consequences, while heterogeneous responses to borrower risk caution against treating every credit reallocation as equivalent. As in Italy, the outcome does not encompass every market-based financing option.
+
+\subsection{Including nonbanks: the German evidence}
+
+\citet{bednarek2025} come closer to the needed lender perimeter by using German credit-register data covering banks and reporting nonbank institutions around the EBA exercise. Insurers, financial enterprises and factoring companies, among others, expand lending relative to EBA banks. Their firm-level analysis nevertheless finds lower total exposure growth for borrowers more dependent on EBA banks. Thus, evidence of nonbank expansion and evidence of incomplete borrower replacement occur in the same study.
+
+This is an important rejection of the inference that any observed nonbank response resolves the credit-supply problem. Replacement providers may be too small, may serve different borrowers, or may not increase lending enough at the relevant horizon. The relative nature of the lender comparisons also matters: faster growth can mean a smaller contraction, not an absolute increase.
+
+The result is not a census of every financing instrument. Credit-register reporting requirements restrict coverage, and the nonbank categories are those observed in that register. Consequently, a residual loss of measured exposure is stronger evidence than a bank-only loss, but does not logically exclude compensation through an unobserved source. Firm-level comparisons rely on borrower-group controls rather than eliminating all borrower-specific demand shocks. The short pre-treatment period limits trend diagnostics. Finally, this is additional evidence about the same EBA intervention studied by Gropp, not an independent replication of the entire Basel III rollout. Its main added value is the wider lender perimeter, not another vote in a count of negative studies.
+
+\subsection{Successful switching and the role of the cycle}
+
+The strongest counterweight to a presumption of persistent borrower losses is \citet{jimenez2017}. Their Spanish dynamic-provisioning experiments permit comparisons in both favourable and adverse conditions. After buffers are introduced in good times, affected banks restrict credit, but firms obtain loans elsewhere: the initial contraction in total committed credit is no longer discernible after three quarters. During the crisis, substitution is much less effective, and pre-existing buffers help sustain lending and borrower outcomes.
+
+This is evidence of successful adjustment within the bank system, rather than simply a conjecture that someone else could lend. It also shows why timing is fundamental. The absence of a detectable effect after three quarters does not erase the initial shortfall or prove exact equality of counterfactual levels. And a provisioning experiment preceding Basel III is not a direct estimate of that reform. Its contribution is to demonstrate that similar bank-level mechanisms can produce different borrower outcomes depending on outside lenders' capacity and economic conditions.
+
+\citet{aiyar2014} offer another intermediate case. In a UK supervisory-capital experiment before Basel III, foreign branches not subject to the same domestic requirements expand lending when regulated banks contract. The estimated branch response offsets roughly one third of the affected-bank response. That is material leakage and incomplete compensation through the measured channel. Because the study does not observe every alternative source of credit, the remaining two thirds cannot simply be labelled a proven loss of all-source borrowing.
+
+Together these studies argue against a universal replacement coefficient. Search costs, lender capacity, borrower eligibility and the time available for new relationships determine whether substitution is rapid, partial or absent. They also explain why the EBA crisis episode may overstate the costs of a gradual implementation in a healthier financial system without making its observed costs unreal.
+
+\subsection{Migration is established more broadly than full compensation}
+
+\citet{irani2021} use US syndicated-credit supervisory data and regulatory variation, including unexpected features of US Basel III implementation, to identify a connection between bank capital constraints and nonbank loan holdings. This is strong evidence that regulation can move intermediation beyond banks. The central outcome, however, concerns retention and ownership of syndicated loans. A transfer of an existing claim can preserve financing, but it does not demonstrate that all foregone originations were replaced or that small firms without syndicated-market access were protected.
+
+For liquidity regulation, \citet{roberts2023} find a reduction in lending shares at covered US banks and migration towards exempt banks. Banking-sector lending shares can increase in their analysis. That is relevant evidence against treating a covered-bank response as a sector-wide response. But a loan-to-assets share is not a loan level: changes in the denominator matter. It cannot, without further accounting and identification, settle the causal effect on economy-wide bank-plus-nonbank credit.
+
+These studies deserve weight because they identify actual substitution channels. Their limits are equally consequential. Evidence that creditors change is not automatically evidence about how much total finance borrowers receive, on what terms, or relative to which no-reform path.
+
+\section{How small might the aggregate credit effect be?}
+\subsection{Korea: empirical migration and a model of aggregate replacement}
+
+\citet{lee2024} provide unusually relevant evidence because their Korean firm--lender data span regulated banks and shadow lenders, including credit accounts beyond conventional loans. Basel III implementation coincides with falling regulated-bank corporate credit and rising shadow credit. Their econometric work identifies bank responses and spillovers, while a general-equilibrium model translates those responses into an aggregate reform counterfactual. The empirical sample consists of listed corporate firms, excludes state-sponsored lenders, and is not a census of household and business finance.
+
+The model's published Table 5 allows a transparent quantity calculation. Before reform, bank loans are 910.54 and shadow loans 677.34 in the paper's normalised units. In the post-reform general equilibrium they are 723.22 and 846.90. Summing within each equilibrium gives 1,587.88 before and 1,570.12 after. Hence
+\begin{align}
+\text{Bank decline} &=910.54-723.22=187.32,\\
+\text{Shadow increase} &=846.90-677.34=169.56,\\
+\rho&=169.56/187.32=0.9052,\\
+\Delta C/C_0&=(1570.12-1587.88)/1587.88=-0.0112.
+\end{align}
+The large banking response therefore implies a much smaller total-credit effect in this model. Describing it as no replacement would be substantially wrong; describing it as exact full replacement would also be wrong. The appropriate interpretation is near-complete replacement with a modest residual quantity loss under the model's assumptions.
+
+This calculation compares stationary equilibria in the baseline general-equilibrium columns. It does not use the partial-equilibrium column, the counterfactual suppressing shadow expansion, or a peak value along the transition. The policy raises the baseline requirement from 4\% to 8.5\%, with an additional percentage point for large banks. The model's credit response depends on endogenous entry and equilibrium prices. The calculated 1.12\% is not an observed causal decline in Korea's aggregate credit, has no supplied sampling confidence interval, and should not be extrapolated globally.
+
+\subsection{A US model with near-complete replacement}
+
+\citet{corbae2021} also permit a distinction between bank and total credit. In the public working paper's benchmark long-run experiment increasing requirements from 4\% to 8.5\%, bank loan supply falls 8.90\%, while total credit falls 0.27\%. The baseline bank share of credit is 53.40\%. Normalising initial total credit to 100, the implied bank-credit loss is $53.40\times0.089=4.7526$. Other credit increases by $4.7526-0.27=4.4826$, replacing approximately 94.3\% of the bank loss.
+
+The outcome is model-generated rather than an estimate from a policy experiment. Nonbank supply and its responsiveness are part of the mechanism generating the small aggregate effect. Consequently, the result is a disciplined demonstration that a sizeable bank contraction can coexist with a small total-credit loss; it does not independently prove that actual US borrowers received that degree of compensation. The published article and the accessible working paper are distinguished in the references, with numerical results taken from the latter's Table 11.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/substitution_models.pdf}
+\caption{Bank contraction and replacement in two model counterfactuals}\label{fig:models}
+\notes{Original calculations from Lee et al.\ (2024), Table 5, and Corbae--D'Erasmo (2021), Philadelphia Fed WP21-24, Table 11. All bars use pre-reform total credit of 100 within each model. ``Other credit'' means shadow lending in the Korean model and nonbank credit in the US model. The total bar is the sum of the first two. Models, samples and policy experiments differ; the results are not pooled.}
+\end{figure}
+
+\subsection{Cross-country evidence with a wider credit perimeter}
+
+\citet{cizel2019} examine macroprudential interventions using country-level bank and total-credit data. In their public working paper's Table 6, the adjusted two-year cumulative growth differential is $-7.7$ percentage points for bank credit and $-4.9$ for total credit. For advanced economies, the total-credit estimate is $-1.6$ and not statistically significant. Thus substitution attenuates the response, with important heterogeneity. These are broader policies than Basel III, including quantity restrictions; the price-measure estimates are not uniformly negative. Policy adoption can also respond to credit conditions despite macroeconomic adjustment. The study supplies aggregate evidence of incomplete offset in some settings, but its coefficients cannot be interpreted as the global Basel III effect or converted into replacement rates without the appropriate credit weights.
+
+\subsection{What the broad evaluations add}
+
+The \citet{fsb2019} evaluation of SME financing is important evidence against treating adverse effects as universal. Across its exercises, the report finds no general pattern of material, persistent damage while acknowledging temporary and jurisdiction-specific effects. It uses several data sources, including borrower-level debt and investment information. This is broader than a single bank-lending regression and should not be dismissed solely because some estimates are insignificant.
+
+The same report explicitly recognises the limits of its bank-centric focus and the lack of comprehensive nonbank SME-financing data. Its Capital IQ exercise uses firm debt outcomes but identifies differential effects through borrower characteristics and national reform stages, without matching each firm to supplying banks. It is informative about heterogeneous outcomes; it does not estimate an unrestricted common reform effect on every firm. Country-by-time controls absorb national common influences, including any common policy component. A predominantly reassuring pattern therefore weighs against a pervasive, readily observable SME squeeze, but does not establish universal full replacement.
+
+\citet{bcbs2022} likewise provide wide institutional coverage and information on multiple requirements. Their lending exercise compares banks with different initial capital and liquidity ratios. The main national-proposal specification yields mixed signs and limited robustness; alternative specifications include significantly negative capital-related results. Appendix~\ref{app:bcbs} records the relevant numerical audit. Because the dependent variable aggregates lending within a bank, the exercise does not measure total credit across banks, nonbanks and securities markets. The result addresses heterogeneous bank adjustment more directly than aggregate substitution.
+
+Broad coverage and strong causal identification are separate virtues. Large international panels can reveal whether a claim travels across banking systems, while remaining vulnerable to common shocks, endogenous initial ratios and anticipation. Narrower credit-register designs can more convincingly identify a local supply response while remaining unrepresentative of the full economy. A sound assessment uses both; it does not automatically privilege one because its sample is larger or its causal design cleaner.
+
+\section{Synthesis: what is established, and what remains open?}
+
+The evidence is most coherent when organised by the proposition being tested. Table~\ref{tab:verdict} states the resulting assessment. The classification is an evidential judgment, not a statistical meta-analysis or a formal posterior probability.
+
+\begin{table}[htbp]
+\centering\small\setstretch{1.1}
+\caption{Conclusions at different levels of aggregation}\label{tab:verdict}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}Y@{}}
+\toprule
+Proposition & Assessment\\
+\midrule
+Binding requirements can reduce affected banks' credit supply. & Supported by several quasi-experimental and direct implementation studies; not a uniform response across banks and settings.\\[6pt]
+Replacement always eliminates losses within observed credit perimeters. & Rejected as a general claim by firm-level evidence, including a study with reporting nonbanks.\\[6pt]
+Replacement can make the total effect much smaller than the bank effect. & Supported by empirical switching and migration; quantitatively illustrated by models with approximately 91--94\% replacement.\\[6pt]
+Basel III lowered worldwide total credit by a known amount. & Not established. Available studies do not jointly identify a representative all-source aggregate counterfactual.\\[6pt]
+No robust negative bank coefficient proves no lending cost. & Incorrect: common effects, imprecision, timing and outcome coverage prevent that inference.\\[6pt]
+Any net credit loss implies the reform was undesirable. & Incorrect: a quantity loss alone is not a welfare assessment.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three substantive judgments follow. First, the borrower studies make a claim of no lending cost anywhere untenable. Evidence on Italy and Spain is directly connected to implementation, while Germany expands the lender perimeter around a related capital intervention. Real outcomes strengthen some of these findings but are not used as substitutes for observed credit quantities. The inference is strongest for exposed corporate borrowers over the measured transition horizons.
+
+Second, the aggregate cost is likely to differ materially from the loss at the most constrained banks. The existence of substitution is well documented, and some studies show borrowers finding replacements within a short period. The model calculations indicate how large that attenuation can be. They support the plausibility of small aggregate effects even in the presence of striking bank responses. They cannot identify the actual worldwide degree of attenuation.
+
+Third, there is insufficient evidence here to sign the worldwide total-credit effect over a complete financial cycle. Most credible micro estimates concern corporate finance and relative exposure. They do not cover all households, entrants, nonbank institutions, securities issuance and international spillovers. Nor do they identify the common regulatory component absorbed by time effects. A global estimate would require consistent credit weights and treatment effects for these missing margins, not a count of negative and nonnegative papers.
+
+The horizon matters independently of statistical power. Lost credit during adjustment counts as a cost even if lending later catches up. A recovery in growth is not necessarily recovery in the level. Conversely, better-capitalised banks may preserve more credit during a subsequent downturn. A full-cycle effect should compare the entire credit path under the two regimes, including different crisis probabilities. Evidence on buffer resilience supplies a mechanism for that benefit, but does not by itself determine whether it quantitatively exceeds transition losses.
+
+Credit terms also qualify a quantity-only verdict. Replacement at a higher interest rate, shorter maturity or with less reliable commitments can leave borrowers worse off even when nominal amounts are restored. Conversely, reducing credit to projects with low expected returns need not reduce welfare. These considerations do not change the chosen quantity estimand; they explain why a verdict about total lending should not be silently converted into a verdict about the overall merits of Basel III.
+
+\section{Where Gropp and the Basel Committee fit}
+
+If the disputed proposition is that a binding capital increase can reduce credit supply and harm dependent firms, Gropp and coauthors provide more persuasive causal evidence than a null or unstable coefficient in a broad bank panel can overturn. The wider borrower literature reinforces that conclusion. But Gropp's lending estimate is not an all-source aggregate effect, and its real-outcome evidence does not measure how much lost finance was replaced. Using it as the answer to the total-credit question would skip the key step.
+
+If the disputed proposition is that the Basel III transition imposed a general credit contraction across all systems, the Committee's mixed results and the wider null and substitution evidence appropriately limit the claim. The Committee's caution about robustness is warranted. Reading it as proof that lending costs were zero, or that substitution was complete, goes beyond its design. Its own alternative results also preclude a simple narrative in which every bank-level specification is reassuring.
+
+The two contributions are thus partly compatible. Gropp identifies an important adverse mechanism under particular conditions. The Committee documents the difficulty of obtaining a stable general bank-level result across implementations. The most relevant additional evidence for the present question comes from studies following borrowers across lenders and from explicit aggregate models. Those sources support incomplete replacement in some empirical settings and near-complete replacement in some model economies. Neither original paper can be declared the sole winner on a question it does not directly identify.
+
+\section{Conclusion}
+
+Basel III's lending effects should be assessed after substitution. The evidence shows that capital tightening can reduce credit to exposed firms even after they switch banks, and a related capital exercise produced losses that reporting nonbank lenders did not fully replace. That supports a real, borrower-level net credit cost. It is stronger than merely observing a fall in affected-bank lending.
+
+The evidence also shows meaningful replacement, including successful bank switching and substantial nonbank migration. Two prominent models imply that approximately nine tenths or more of the bank-credit loss is replaced, leaving relatively small total-credit reductions. Broad evaluations do not reveal a uniform adverse pattern. These findings make a one-for-one extrapolation from bank contractions to economy-wide credit losses untenable.
+
+The conclusions can be stated plainly. First, there is good evidence that binding Basel III and related capital requirements slowed lending at constrained banks. Second, the balance of evidence leans towards a negative net credit effect during the transition, with the clearest empirical support among exposed European firms. This second conclusion is a qualitative assessment of the borrower evidence, the observed substitution channels and the model results; it is not an identified estimate of Europe's or the world's aggregate effect. In particular, evidence of losses at exposed firms cannot establish that those losses exceeded credit gains elsewhere.
+
+The worldwide net effect therefore remains unquantified, and its sign is not identified by this synthesis. A negative transition effect is the direction favoured by the evidence reviewed here, rather than a statistically established aggregate result. Estimating that result requires measuring the same borrowers' credit across providers, accounting for reallocation to other borrowers, and identifying the common policy effect over a defined horizon. Neither a permanent worldwide contraction nor a net welfare loss follows from the conclusions above.
+
+\appendix
+\section{Audit of the Basel Committee lending results}\label{app:bcbs}
+
+Table~\ref{tab:bcbs} reports year-five CET1 estimates from the main report and two annex specifications. The exposure variable is minus the initial capital ratio, measured in percentage points. A negative coefficient therefore means lower subsequent lending for banks with lower initial capital. Entries below multiply the log coefficients by 100; they are log-point differences per one-percentage-point lower initial CET1, not effects of a one-point statutory increase in capital requirements.
+
+\begin{table}[htbp]
+\centering\small\setstretch{1.1}
+\caption{Year-five lending differential associated with lower initial CET1}\label{tab:bcbs}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Specification & Estimate & Approx.\ 95\% interval & Banks\\
+\midrule
+National proposal; main Table 10 & 0.28 & $[-2.39,\ 2.95]$ & 196\\
+Global announcement; annex A19.1 & $-6.77$ & $[-10.53,\ -3.01]$ & 192\\
+National proposal, joint ratios; A19.2 & $-1.84$ & $[-3.64,\ -0.04]$ & 150\\
+\bottomrule
+\end{tabularx}
+\notes{Intervals are reconstructed as $100(\hat\beta\pm1.96\,\mathrm{SE})$ using rounded reported coefficients and standard errors. They are descriptive normal approximations, not simultaneous confidence bands or a replication of the underlying regressions. Sources: main report p.\ 49; technical annex pp.\ 36--37.}
+\end{table}
+
+The main specification is close to zero at year five, but permits adverse differences of economically relevant size. The alternatives are negative and statistically distinguishable from zero under the reported inference. It is therefore inaccurate to characterise all results as merely negative but insignificant. It is equally inaccurate to select the most negative specification and treat it as the definitive estimate of Basel III.
+
+Changing the event definition also changes exposure measurement and the estimation sample. The global-announcement capital exercise uses initial observations from 2011, after the December 2010 announcement, and cannot supply a clean pre-announcement capital trend. Lower initial capital may reflect crisis losses and weak profitability that independently predict lending. Jointly including capital and liquidity ratios conditions on correlated bank characteristics and reduces the sample. The report itself discusses anticipation and sensitivity; the negative annex results are not a concealed aggregate conclusion.
+
+Most importantly, all three rows remain relative bank-level comparisons. None includes nonbank replacement, and time effects can remove a common reform response. Consequently, choosing among these specifications cannot resolve equation~\eqref{eq:target}. The numerical audit is relevant to interpreting the Committee fairly, but secondary to the total-credit assessment.
+
+\section{Evidence selection, source versions and reproducibility}
+
+The source audit prioritises primary documents: journal articles, public author versions, central-bank working papers and official evaluations. It is not a systematic review with a pre-registered search protocol. Inclusion is motivated by relevance to regulatory identification, borrower switching, nonbank substitution or aggregate counterfactuals. This prevents a formal publication-bias correction or a claim that the selected studies exhaust the literature.
+
+The accompanying \texttt{sources/manifest.csv} records available PDF versions and checksums. The evidence ledger records the result used, its location and its credit perimeter. Working papers are explicitly identified when their numerical tables are used in place of a final journal article. The German study's firm-level conclusion is checked in both its 2023 public working paper and the 2025 publisher text. No confidential dataset is reconstructed, and no bank- or firm-level regression is claimed to have been re-estimated.
+
+The script \texttt{analysis/analyse.py} reconstructs the two model replacement calculations and the three Committee intervals. Model inputs come from published tables, not digitised chart peaks or inferred unreported observations. For Korea the before and after general-equilibrium loan levels are summed in common units. For the United States the bank-share-weighted decline is subtracted from the reported total decline to infer other-credit replacement. Rounding in the source tables limits precision; replacement rates are reported to one decimal place, and headline language rounds further.
+
+The model calculations are comparisons to model counterfactuals. They have neither a common empirical treatment nor comparable sampling uncertainty. Averaging them with the EBA, Italian or Spanish regression coefficients would have no coherent interpretation. Their contribution is to clarify the difference between bank contraction and total-credit loss, not to provide a pooled estimate of Basel III.
+
+\begin{thebibliography}{99}\setstretch{1.08}\small
+\bibitem[Aiyar et al.(2014)]{aiyar2014} Aiyar, Shekhar, Charles W. Calomiris and Tomasz Wieladek. 2014. ``Does Macro-Prudential Regulation Leak? Evidence from a UK Policy Experiment.'' \textit{Journal of Money, Credit and Banking} 46(s1):181--214. \href{https://doi.org/10.1111/jmcb.12086}{doi:10.1111/jmcb.12086}.
+\bibitem[Anguren et al.(2025)]{anguren2025} Anguren, Rebeca, Gabriel Jim\'enez and Jos\'e-Luis Peydr\'o. 2025. ``Bank Capital Requirements and Risk-Taking: Evidence from Basel III.'' Banco de Espa\~na Working Paper 2508, January. Numerical version consulted. Related journal publication: \textit{Journal of Financial Stability} 74 (2024), 101292. \href{https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/25/Files/dt2508e.pdf}{Public working paper}.
+\bibitem[Basel Committee on Banking Supervision(2022)]{bcbs2022} Basel Committee on Banking Supervision. 2022. \textit{Evaluation of the Impact and Efficacy of the Basel III Reforms}. December, with technical annex. \href{https://www.bis.org/bcbs/publ/d544.htm}{Report and annex}.
+\bibitem[Bednarek et al.(2025)]{bednarek2025} Bednarek, Peter, Olga Briukhova, Steven Ongena and Natalja von Westernhagen. 2025. ``Effects of Bank Capital Requirements on Lending by Banks and Non-Bank Financial Institutions.'' \textit{Journal of Financial Intermediation} 63, 101167. \href{https://doi.org/10.1016/j.jfi.2025.101167}{doi:10.1016/j.jfi.2025.101167}. Public version: Deutsche Bundesbank Discussion Paper 26/2023, section 6.3; journal section 5.7 also consulted.
+\bibitem[Ben Naceur et al.(2017)]{bennaceur2017} Ben Naceur, Sami, J\'er\'emy P\'epy and Caroline Roulet. 2017. ``Basel III and Bank-Lending: Evidence from the United States and Europe.'' IMF Working Paper 17/245. \href{https://www.imf.org/-/media/files/publications/wp/2017/wp17245.pdf}{Public paper}.
+\bibitem[Cizel et al.(2019)]{cizel2019} Cizel, Janko, Jon Frost, Aerdt Houben and Peter Wierts. 2019. ``Effective Macroprudential Policy: Cross-Sector Substitution from Price and Quantity Measures.'' \textit{Journal of Money, Credit and Banking} 51(5):1209--1235. \href{https://doi.org/10.1111/jmcb.12630}{doi:10.1111/jmcb.12630}. Numerical source: DNB Working Paper 498 (2016), Table 6, \href{https://www.dnb.nl/media/qyilwghh/working-paper-498.pdf}{public version}.
+\bibitem[Corbae and D'Erasmo(2021)]{corbae2021} Corbae, Dean and Pablo D'Erasmo. 2021. ``Capital Buffers in a Quantitative Model of Banking Industry Dynamics.'' \textit{Econometrica} 89(6). \href{https://doi.org/10.3982/ECTA16930}{doi:10.3982/ECTA16930}. Numerical source: Philadelphia Fed Working Paper 21-24, Table 11, \href{https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2021/wp21-24.pdf}{public version}.
+\bibitem[Financial Stability Board(2019)]{fsb2019} Financial Stability Board. 2019. \textit{Evaluation of the Effects of Financial Regulatory Reforms on Small and Medium-Sized Enterprise (SME) Financing: Final Report}. November. \href{https://www.fsb.org/uploads/P291119-1.pdf}{Report}.
+\bibitem[Galardo and Vacca(2022)]{galardo2022} Galardo, Maddalena and Valerio Vacca. 2022. ``Higher Capital Requirements and Credit Supply: Evidence from Italy.'' Banca d'Italia Working Paper 1372. \href{https://www.bancaditalia.it/pubblicazioni/temi-discussione/2022/2022-1372/en_tema_1372.pdf}{Public paper}.
+\bibitem[Gambacorta and Shin(2018)]{gambacorta2018} Gambacorta, Leonardo and Hyun Song Shin. 2018. ``Why Bank Capital Matters for Monetary Policy.'' \textit{Journal of Financial Intermediation} 35(B):17--29. Numerical version consulted: BIS Working Paper 558 (2016). \href{https://www.bis.org/publ/work558.htm}{Public working paper}.
+\bibitem[Gropp et al.(2019)]{gropp2019} Gropp, Reint, Thomas Mosk, Steven Ongena and Carlo Wix. 2019. ``Banks Response to Higher Capital Requirements: Evidence from a Quasi-Natural Experiment.'' \textit{Review of Financial Studies} 32(1):266--299. \href{https://doi.org/10.1093/rfs/hhy052}{doi:10.1093/rfs/hhy052}. Numerical source: SAFE Working Paper 156, Tables XI and XIII, \href{https://fif.safe-frankfurt.de/xmlui/bitstream/handle/123456789/2258/156_SSRN-id2877771.pdf?isAllowed=y&sequence=1}{public version}.
+\bibitem[Irani et al.(2021)]{irani2021} Irani, Rustom M., Rajkamal Iyer, Ralf R. Meisenzahl and Jos\'e-Luis Peydr\'o. 2021. ``The Rise of Shadow Banking: Evidence from Capital Regulation.'' \textit{Review of Financial Studies} 34(5):2181--2235. \href{https://doi.org/10.1093/rfs/hhaa106}{doi:10.1093/rfs/hhaa106}.
+\bibitem[Jim\'enez et al.(2017)]{jimenez2017} Jim\'enez, Gabriel, Steven Ongena, Jos\'e-Luis Peydr\'o and Jes\'us Saurina. 2017. ``Macroprudential Policy, Countercyclical Bank Capital Buffers, and Credit Supply: Evidence from the Spanish Dynamic Provisioning Experiments.'' \textit{Journal of Political Economy} 125(6):2126--2177. \href{https://doi.org/10.1086/694289}{doi:10.1086/694289}.
+\bibitem[Lee et al.(2024)]{lee2024} Lee, Hyunju, Sunyoung Lee and Radoslaw Paluszynski. 2024. ``Capital Regulation and Shadow Finance: A Quantitative Analysis.'' \textit{Review of Economic Studies} 91:3047--3084. \href{https://doi.org/10.1093/restud/rdad105}{doi:10.1093/restud/rdad105}. \href{https://www.uh.edu/~rpaluszy/banking.pdf}{Published text}.
+\bibitem[Raja(2022)]{raja2022} Raja, Akash. 2022. ``The Impact of Changes in Bank Capital Requirements.'' Bank of England Staff Working Paper 1004. \href{https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2022/the-impact-of-changes-in-bank-capital-requirements.pdf}{Public paper}.
+\bibitem[Roberts et al.(2023)]{roberts2023} Roberts, Daniel, Asani Sarkar and Or Shachar. 2023. ``Liquidity Regulations, Bank Lending, and Fire-Sale Risk.'' Federal Reserve Bank of New York Staff Report 852, September revision. \href{https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr852.pdf}{Public paper}.
+\bibitem[Sibande and Milne(2024)]{sibande2024} Sibande, Xolani and Alistair Milne. 2024. ``The Impact of Basel III Implementation on Bank Lending in South Africa.'' South African Reserve Bank Working Paper 24/04. \href{https://www.resbank.co.za/content/dam/sarb/publications/working-papers/2024/the-impact-of-basel-III-implementation-on-bank-lending-in-south-africa.pdf}{Public paper}.
+\end{thebibliography}
+\end{document}

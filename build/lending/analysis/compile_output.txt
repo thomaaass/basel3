@@ -1,0 +1,741 @@
+note: Running TeX ...
+warning: hyperref.sty:4873: Requested font "pzdr" at 0.00002pt
+warning: hyperref.sty:4873:  -> pzdr
+warning: paper.tex:17: 
+Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.94997pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Slanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldItalic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldSlanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:20: 
+Requested font "ntx-Regular-tlf-ot1" at 12.0pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 8.8pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 6.6pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntxmi" at 12.0pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi" at 8.8pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi7" at 6.6pt
+warning: paper.tex:20:  -> ntxmi7
+warning: paper.tex:20: Requested font "ntxsy" at 12.0pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy" at 8.8pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy7" at 6.6pt
+warning: paper.tex:20:  -> ntxsy7
+warning: paper.tex:20: Requested font "ntxexx" at 12.0pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 8.8pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 6.6pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: 
+Requested font "msam10" at 12.0pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: 
+Requested font "msam10" at 8.8pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: Requested font "msam7" at 6.6pt
+warning: paper.tex:20:  -> msam7
+warning: paper.tex:20: 
+Requested font "msbm10" at 12.0pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: 
+Requested font "msbm10" at 8.8pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: Requested font "msbm7" at 6.6pt
+warning: paper.tex:20:  -> msbm7
+warning: paper.tex:20: 
+Requested font "ntxmia" at 12.0pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 8.8pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 6.6pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: 
+Requested font "ntxsym" at 12.0pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 8.8pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 6.6pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: 
+Requested font "ntxsyc" at 12.0pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 8.8pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 6.6pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxexa" at 12.0pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 8.8pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 6.6pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:25: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:28: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:49: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 10.95pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 8.0pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 6.1pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntxmi" at 10.95pt
+warning: paper.tex:51:  -> ntxmi
+warning: paper.tex:51: Requested font "ntxmi7" at 8.0pt
+warning: paper.tex:51:  -> ntxmi7
+warning: paper.tex:51: Requested font "ntxmi5" at 6.1pt
+warning: paper.tex:51:  -> ntxmi5
+warning: paper.tex:51: Requested font "ntxsy" at 10.95pt
+warning: paper.tex:51:  -> ntxsy
+warning: paper.tex:51: Requested font "ntxsy7" at 8.0pt
+warning: paper.tex:51:  -> ntxsy7
+warning: paper.tex:51: Requested font "ntxsy5" at 6.1pt
+warning: paper.tex:51:  -> ntxsy5
+warning: paper.tex:51: Requested font "ntxexx" at 10.95pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 8.0pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 6.1pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "msam10" at 10.95pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam10" at 8.0pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam7" at 6.1pt
+warning: paper.tex:51:  -> msam7
+warning: paper.tex:51: Requested font "msbm10" at 10.95pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm10" at 8.0pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm7" at 6.1pt
+warning: paper.tex:51:  -> msbm7
+warning: paper.tex:51: Requested font "ntxmia" at 10.95pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 8.0pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 6.1pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxsym" at 10.95pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 8.0pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 6.1pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsyc" at 10.95pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 8.0pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 6.1pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxexa" at 10.95pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 8.0pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 6.1pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 8.99997pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 9.0pt
+warning: paper.tex:100: Requested font "[lmmono9-regular]:" at 9.0pt
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 10.0pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 7.3pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 5.5pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntxmi" at 10.0pt
+warning: paper.tex:136:  -> ntxmi
+warning: paper.tex:136: Requested font "ntxmi7" at 7.3pt
+warning: paper.tex:136:  -> ntxmi7
+warning: paper.tex:136: Requested font "ntxmi5" at 5.5pt
+warning: paper.tex:136:  -> ntxmi5
+warning: paper.tex:136: Requested font "ntxsy" at 10.0pt
+warning: paper.tex:136:  -> ntxsy
+warning: paper.tex:136: Requested font "ntxsy7" at 7.3pt
+warning: paper.tex:136:  -> ntxsy7
+warning: paper.tex:136: Requested font "ntxsy5" at 5.5pt
+warning: paper.tex:136:  -> ntxsy5
+warning: paper.tex:136: Requested font "ntxexx" at 10.0pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 7.3pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 5.5pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "msam10" at 10.0pt
+warning: paper.tex:136:  -> msam10
+warning: paper.tex:136: Requested font "msam7" at 7.3pt
+warning: paper.tex:136:  -> msam7
+warning: paper.tex:136: Requested font "msam5" at 5.5pt
+warning: paper.tex:136:  -> msam5
+warning: paper.tex:136: Requested font "msbm10" at 10.0pt
+warning: paper.tex:136:  -> msbm10
+warning: paper.tex:136: Requested font "msbm7" at 7.3pt
+warning: paper.tex:136:  -> msbm7
+warning: paper.tex:136: Requested font "msbm5" at 5.5pt
+warning: paper.tex:136:  -> msbm5
+warning: paper.tex:136: Requested font "ntxmia" at 10.0pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 7.3pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 5.5pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxsym" at 10.0pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 7.3pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 5.5pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsyc" at 10.0pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 7.3pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 5.5pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxexa" at 10.0pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 7.3pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 5.5pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:137: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 6.1pt
+warning: paper.tex:284: 
+Requested font "ntx-Regular-tlf-ot1" at 9.0pt
+warning: paper.tex:284:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:284: Requested font "ntxmi" at 9.0pt
+warning: paper.tex:284:  -> ntxmi
+warning: paper.tex:284: Requested font "ntxsy" at 9.0pt
+warning: paper.tex:284:  -> ntxsy
+warning: paper.tex:284: Requested font "ntxexx" at 9.0pt
+warning: paper.tex:284:  -> ntxexx
+warning: paper.tex:284: Requested font "msam10" at 9.0pt
+warning: paper.tex:284:  -> msam10
+warning: paper.tex:284: Requested font "msbm10" at 9.0pt
+warning: paper.tex:284:  -> msbm10
+warning: paper.tex:284: Requested font "ntxmia" at 9.0pt
+warning: paper.tex:284:  -> ntxmia
+warning: paper.tex:284: Requested font "ntxsym" at 9.0pt
+warning: paper.tex:284:  -> ntxsym
+warning: paper.tex:284: Requested font "ntxsyc" at 9.0pt
+warning: paper.tex:284:  -> ntxsyc
+warning: paper.tex:284: Requested font "ntxexa" at 9.0pt
+warning: paper.tex:284:  -> ntxexa
+warning: paper.tex:297: Requested font "[lmmono10-regular]:" at 10.95pt
+warning: paper.tex:304: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:305: Underfull \hbox (badness 5316) in paragraph at lines 304--305
+warning: paper.tex:310: Underfull \hbox (badness 1038) in paragraph at lines 309--310
+note: Rerunning TeX because "paper.out" changed ...
+warning: hyperref.sty:4873: Requested font "pzdr" at 0.00002pt
+warning: hyperref.sty:4873:  -> pzdr
+warning: paper.tex:17: 
+Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.94997pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Slanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldItalic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldSlanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:20: 
+Requested font "ntx-Regular-tlf-ot1" at 12.0pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 8.8pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 6.6pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntxmi" at 12.0pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi" at 8.8pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi7" at 6.6pt
+warning: paper.tex:20:  -> ntxmi7
+warning: paper.tex:20: Requested font "ntxsy" at 12.0pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy" at 8.8pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy7" at 6.6pt
+warning: paper.tex:20:  -> ntxsy7
+warning: paper.tex:20: Requested font "ntxexx" at 12.0pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 8.8pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 6.6pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: 
+Requested font "msam10" at 12.0pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: 
+Requested font "msam10" at 8.8pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: Requested font "msam7" at 6.6pt
+warning: paper.tex:20:  -> msam7
+warning: paper.tex:20: 
+Requested font "msbm10" at 12.0pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: 
+Requested font "msbm10" at 8.8pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: Requested font "msbm7" at 6.6pt
+warning: paper.tex:20:  -> msbm7
+warning: paper.tex:20: 
+Requested font "ntxmia" at 12.0pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 8.8pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 6.6pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: 
+Requested font "ntxsym" at 12.0pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 8.8pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 6.6pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: 
+Requested font "ntxsyc" at 12.0pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 8.8pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 6.6pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxexa" at 12.0pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 8.8pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 6.6pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:25: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:28: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:49: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 10.95pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 8.0pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 6.1pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntxmi" at 10.95pt
+warning: paper.tex:51:  -> ntxmi
+warning: paper.tex:51: Requested font "ntxmi7" at 8.0pt
+warning: paper.tex:51:  -> ntxmi7
+warning: paper.tex:51: Requested font "ntxmi5" at 6.1pt
+warning: paper.tex:51:  -> ntxmi5
+warning: paper.tex:51: Requested font "ntxsy" at 10.95pt
+warning: paper.tex:51:  -> ntxsy
+warning: paper.tex:51: Requested font "ntxsy7" at 8.0pt
+warning: paper.tex:51:  -> ntxsy7
+warning: paper.tex:51: Requested font "ntxsy5" at 6.1pt
+warning: paper.tex:51:  -> ntxsy5
+warning: paper.tex:51: Requested font "ntxexx" at 10.95pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 8.0pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 6.1pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "msam10" at 10.95pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam10" at 8.0pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam7" at 6.1pt
+warning: paper.tex:51:  -> msam7
+warning: paper.tex:51: Requested font "msbm10" at 10.95pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm10" at 8.0pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm7" at 6.1pt
+warning: paper.tex:51:  -> msbm7
+warning: paper.tex:51: Requested font "ntxmia" at 10.95pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 8.0pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 6.1pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxsym" at 10.95pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 8.0pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 6.1pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsyc" at 10.95pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 8.0pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 6.1pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxexa" at 10.95pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 8.0pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 6.1pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 8.99997pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 9.0pt
+warning: paper.tex:100: Requested font "[lmmono9-regular]:" at 9.0pt
+warning: paper.tex:136: 
+Requested font "ntx-Regular-tlf-ot1" at 10.0pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 7.3pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 5.5pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntxmi" at 10.0pt
+warning: paper.tex:136:  -> ntxmi
+warning: paper.tex:136: Requested font "ntxmi7" at 7.3pt
+warning: paper.tex:136:  -> ntxmi7
+warning: paper.tex:136: Requested font "ntxmi5" at 5.5pt
+warning: paper.tex:136:  -> ntxmi5
+warning: paper.tex:136: Requested font "ntxsy" at 10.0pt
+warning: paper.tex:136:  -> ntxsy
+warning: paper.tex:136: Requested font "ntxsy7" at 7.3pt
+warning: paper.tex:136:  -> ntxsy7
+warning: paper.tex:136: Requested font "ntxsy5" at 5.5pt
+warning: paper.tex:136:  -> ntxsy5
+warning: paper.tex:136: Requested font "ntxexx" at 10.0pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 7.3pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 5.5pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "msam10" at 10.0pt
+warning: paper.tex:136:  -> msam10
+warning: paper.tex:136: Requested font "msam7" at 7.3pt
+warning: paper.tex:136:  -> msam7
+warning: paper.tex:136: Requested font "msam5" at 5.5pt
+warning: paper.tex:136:  -> msam5
+warning: paper.tex:136: Requested font "msbm10" at 10.0pt
+warning: paper.tex:136:  -> msbm10
+warning: paper.tex:136: Requested font "msbm7" at 7.3pt
+warning: paper.tex:136:  -> msbm7
+warning: paper.tex:136: Requested font "msbm5" at 5.5pt
+warning: paper.tex:136:  -> msbm5
+warning: paper.tex:136: Requested font "ntxmia" at 10.0pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 7.3pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 5.5pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxsym" at 10.0pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 7.3pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 5.5pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsyc" at 10.0pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 7.3pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 5.5pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxexa" at 10.0pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 7.3pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 5.5pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:137: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 6.1pt
+warning: paper.tex:284: 
+Requested font "ntx-Regular-tlf-ot1" at 9.0pt
+warning: paper.tex:284:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:284: Requested font "ntxmi" at 9.0pt
+warning: paper.tex:284:  -> ntxmi
+warning: paper.tex:284: Requested font "ntxsy" at 9.0pt
+warning: paper.tex:284:  -> ntxsy
+warning: paper.tex:284: Requested font "ntxexx" at 9.0pt
+warning: paper.tex:284:  -> ntxexx
+warning: paper.tex:284: Requested font "msam10" at 9.0pt
+warning: paper.tex:284:  -> msam10
+warning: paper.tex:284: Requested font "msbm10" at 9.0pt
+warning: paper.tex:284:  -> msbm10
+warning: paper.tex:284: Requested font "ntxmia" at 9.0pt
+warning: paper.tex:284:  -> ntxmia
+warning: paper.tex:284: Requested font "ntxsym" at 9.0pt
+warning: paper.tex:284:  -> ntxsym
+warning: paper.tex:284: Requested font "ntxsyc" at 9.0pt
+warning: paper.tex:284:  -> ntxsyc
+warning: paper.tex:284: Requested font "ntxexa" at 9.0pt
+warning: paper.tex:284:  -> ntxexa
+warning: paper.tex:297: 
+Requested font "[lmmono10-regular]:" at 10.95pt
+warning: paper.tex:304: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:305: Underfull \hbox (badness 5316) in paragraph at lines 304--305
+warning: paper.tex:310: Underfull \hbox (badness 1038) in paragraph at lines 309--310
+note: Rerunning TeX because "paper.aux" changed ...
+warning: hyperref.sty:4873: Requested font "pzdr" at 0.00002pt
+warning: hyperref.sty:4873:  -> pzdr
+warning: paper.tex:17: 
+Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.94997pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Slanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldItalic.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-BoldSlanted.otf]/OT:script=latn;language=dflt;" at 10.95003pt
+warning: paper.tex:17: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: paper.tex:20: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:20: 
+Requested font "ntx-Regular-tlf-ot1" at 12.0pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 8.8pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntx-Regular-tlf-ot1" at 6.6pt
+warning: paper.tex:20:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:20: Requested font "ntxmi" at 12.0pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi" at 8.8pt
+warning: paper.tex:20:  -> ntxmi
+warning: paper.tex:20: Requested font "ntxmi7" at 6.6pt
+warning: paper.tex:20:  -> ntxmi7
+warning: paper.tex:20: Requested font "ntxsy" at 12.0pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy" at 8.8pt
+warning: paper.tex:20:  -> ntxsy
+warning: paper.tex:20: Requested font "ntxsy7" at 6.6pt
+warning: paper.tex:20:  -> ntxsy7
+warning: paper.tex:20: Requested font "ntxexx" at 12.0pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 8.8pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: Requested font "ntxexx" at 6.6pt
+warning: paper.tex:20:  -> ntxexx
+warning: paper.tex:20: 
+Requested font "msam10" at 12.0pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: 
+Requested font "msam10" at 8.8pt
+warning: paper.tex:20:  -> msam10
+warning: paper.tex:20: Requested font "msam7" at 6.6pt
+warning: paper.tex:20:  -> msam7
+warning: paper.tex:20: 
+Requested font "msbm10" at 12.0pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: 
+Requested font "msbm10" at 8.8pt
+warning: paper.tex:20:  -> msbm10
+warning: paper.tex:20: Requested font "msbm7" at 6.6pt
+warning: paper.tex:20:  -> msbm7
+warning: paper.tex:20: 
+Requested font "ntxmia" at 12.0pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 8.8pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: Requested font "ntxmia" at 6.6pt
+warning: paper.tex:20:  -> ntxmia
+warning: paper.tex:20: 
+Requested font "ntxsym" at 12.0pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 8.8pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: Requested font "ntxsym" at 6.6pt
+warning: paper.tex:20:  -> ntxsym
+warning: paper.tex:20: 
+Requested font "ntxsyc" at 12.0pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 8.8pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxsyc" at 6.6pt
+warning: paper.tex:20:  -> ntxsyc
+warning: paper.tex:20: Requested font "ntxexa" at 12.0pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 8.8pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:20: Requested font "ntxexa" at 6.6pt
+warning: paper.tex:20:  -> ntxexa
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:21: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:25: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: paper.tex:28: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:32: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 14.4pt
+warning: paper.tex:49: Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 10.95pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 8.0pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntx-Regular-tlf-ot1" at 6.1pt
+warning: paper.tex:51:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:51: Requested font "ntxmi" at 10.95pt
+warning: paper.tex:51:  -> ntxmi
+warning: paper.tex:51: Requested font "ntxmi7" at 8.0pt
+warning: paper.tex:51:  -> ntxmi7
+warning: paper.tex:51: Requested font "ntxmi5" at 6.1pt
+warning: paper.tex:51:  -> ntxmi5
+warning: paper.tex:51: Requested font "ntxsy" at 10.95pt
+warning: paper.tex:51:  -> ntxsy
+warning: paper.tex:51: Requested font "ntxsy7" at 8.0pt
+warning: paper.tex:51:  -> ntxsy7
+warning: paper.tex:51: Requested font "ntxsy5" at 6.1pt
+warning: paper.tex:51:  -> ntxsy5
+warning: paper.tex:51: Requested font "ntxexx" at 10.95pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 8.0pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "ntxexx" at 6.1pt
+warning: paper.tex:51:  -> ntxexx
+warning: paper.tex:51: Requested font "msam10" at 10.95pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam10" at 8.0pt
+warning: paper.tex:51:  -> msam10
+warning: paper.tex:51: Requested font "msam7" at 6.1pt
+warning: paper.tex:51:  -> msam7
+warning: paper.tex:51: Requested font "msbm10" at 10.95pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm10" at 8.0pt
+warning: paper.tex:51:  -> msbm10
+warning: paper.tex:51: Requested font "msbm7" at 6.1pt
+warning: paper.tex:51:  -> msbm7
+warning: paper.tex:51: Requested font "ntxmia" at 10.95pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 8.0pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxmia" at 6.1pt
+warning: paper.tex:51:  -> ntxmia
+warning: paper.tex:51: Requested font "ntxsym" at 10.95pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 8.0pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsym" at 6.1pt
+warning: paper.tex:51:  -> ntxsym
+warning: paper.tex:51: Requested font "ntxsyc" at 10.95pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 8.0pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxsyc" at 6.1pt
+warning: paper.tex:51:  -> ntxsyc
+warning: paper.tex:51: Requested font "ntxexa" at 10.95pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 8.0pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:51: Requested font "ntxexa" at 6.1pt
+warning: paper.tex:51:  -> ntxexa
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 10.95pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 8.99997pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: paper.tex:100: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;+sups;mapping=tex-text;" at 9.0pt
+warning: paper.tex:100: Requested font "[lmmono9-regular]:" at 9.0pt
+warning: paper.tex:136: 
+Requested font "ntx-Regular-tlf-ot1" at 10.0pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 7.3pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntx-Regular-tlf-ot1" at 5.5pt
+warning: paper.tex:136:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:136: Requested font "ntxmi" at 10.0pt
+warning: paper.tex:136:  -> ntxmi
+warning: paper.tex:136: Requested font "ntxmi7" at 7.3pt
+warning: paper.tex:136:  -> ntxmi7
+warning: paper.tex:136: Requested font "ntxmi5" at 5.5pt
+warning: paper.tex:136:  -> ntxmi5
+warning: paper.tex:136: Requested font "ntxsy" at 10.0pt
+warning: paper.tex:136:  -> ntxsy
+warning: paper.tex:136: Requested font "ntxsy7" at 7.3pt
+warning: paper.tex:136:  -> ntxsy7
+warning: paper.tex:136: Requested font "ntxsy5" at 5.5pt
+warning: paper.tex:136:  -> ntxsy5
+warning: paper.tex:136: Requested font "ntxexx" at 10.0pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 7.3pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "ntxexx" at 5.5pt
+warning: paper.tex:136:  -> ntxexx
+warning: paper.tex:136: Requested font "msam10" at 10.0pt
+warning: paper.tex:136:  -> msam10
+warning: paper.tex:136: Requested font "msam7" at 7.3pt
+warning: paper.tex:136:  -> msam7
+warning: paper.tex:136: Requested font "msam5" at 5.5pt
+warning: paper.tex:136:  -> msam5
+warning: paper.tex:136: Requested font "msbm10" at 10.0pt
+warning: paper.tex:136:  -> msbm10
+warning: paper.tex:136: Requested font "msbm7" at 7.3pt
+warning: paper.tex:136:  -> msbm7
+warning: paper.tex:136: Requested font "msbm5" at 5.5pt
+warning: paper.tex:136:  -> msbm5
+warning: paper.tex:136: Requested font "ntxmia" at 10.0pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 7.3pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxmia" at 5.5pt
+warning: paper.tex:136:  -> ntxmia
+warning: paper.tex:136: Requested font "ntxsym" at 10.0pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 7.3pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsym" at 5.5pt
+warning: paper.tex:136:  -> ntxsym
+warning: paper.tex:136: Requested font "ntxsyc" at 10.0pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 7.3pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxsyc" at 5.5pt
+warning: paper.tex:136:  -> ntxsyc
+warning: paper.tex:136: Requested font "ntxexa" at 10.0pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 7.3pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:136: Requested font "ntxexa" at 5.5pt
+warning: paper.tex:136:  -> ntxexa
+warning: paper.tex:137: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: paper.tex:187: Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 6.1pt
+warning: paper.tex:284: 
+Requested font "ntx-Regular-tlf-ot1" at 9.0pt
+warning: paper.tex:284:  -> ntx-Regular-tlf-ot1
+warning: paper.tex:284: Requested font "ntxmi" at 9.0pt
+warning: paper.tex:284:  -> ntxmi
+warning: paper.tex:284: Requested font "ntxsy" at 9.0pt
+warning: paper.tex:284:  -> ntxsy
+warning: paper.tex:284: Requested font "ntxexx" at 9.0pt
+warning: paper.tex:284:  -> ntxexx
+warning: paper.tex:284: Requested font "msam10" at 9.0pt
+warning: paper.tex:284:  -> msam10
+warning: paper.tex:284: Requested font "msbm10" at 9.0pt
+warning: paper.tex:284:  -> msbm10
+warning: paper.tex:284: Requested font "ntxmia" at 9.0pt
+warning: paper.tex:284:  -> ntxmia
+warning: paper.tex:284: Requested font "ntxsym" at 9.0pt
+warning: paper.tex:284:  -> ntxsym
+warning: paper.tex:284: Requested font "ntxsyc" at 9.0pt
+warning: paper.tex:284:  -> ntxsyc
+warning: paper.tex:284: Requested font "ntxexa" at 9.0pt
+warning: paper.tex:284:  -> ntxexa
+warning: paper.tex:297: 
+Requested font "[lmmono10-regular]:" at 10.95pt
+warning: paper.tex:304: Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: paper.tex:305: Underfull \hbox (badness 5316) in paragraph at lines 304--305
+warning: paper.tex:310: Underfull \hbox (badness 1038) in paragraph at lines 309--310
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `paper.pdf` (119.8720703125 KiB)
+note: Writing `paper.log` (45.009765625 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
